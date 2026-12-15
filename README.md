@@ -2,9 +2,17 @@
 
 **Les simulations ne mettent en évidence aucun avantage économique robuste.** Sur les deux années de développement, 2023 et 2024, aucune des 156 combinaisons de scénario et de graine conservant les paramètres de janvier ne dégage de gain net positif les deux années au coût de 0,1 ATR par transaction. La référence fondée sur les fréquences de classe obtient la plus faible perte logarithmique moyenne. Ces résultats ne prouvent pas que toute anticipation soit impossible.
 
-[Rapport annuel interactif](reports/annuel-v1/index.html) · [Synthèse annuelle](reports/annuel-v1/SYNTHESE.md) · [Rapport initial et graphiques](reports/recherche-v2/index.html) · [Documentation du catalogue](docs/CATALOGUE.md) · [Matrice de couverture](docs/COUVERTURE.md) · [État de reprise](docs/ETAT.md)
+## Livrables disponibles
 
-Les pages HTML s’ouvrent localement sans réseau. Les liens entre documents et les téléchargements CSV supposent que l’arborescence du projet est conservée. `Data/` et `reports/` sont inclus dans le dépôt; les modèles entraînés, journaux et artefacts intermédiaires de `artifacts/` restent locaux et ne sont pas versionnés.
+- [Rapport annuel interactif](reports/annuel-v1/index.html)
+- [Catalogue interactif des impulsions](artifacts/catalogue/index.html)
+- [Rapport scientifique initial et graphiques](reports/recherche-v2/index.html)
+- [Registre des 86 approches](docs/REGISTRE.md)
+- [Matrice de couverture](docs/COUVERTURE.md)
+- [État persistant et procédure de reprise](docs/ETAT.md)
+- [Guide complet d’installation et d’exécution](README.md)
+
+Les pages HTML s’ouvrent localement sans réseau. Les liens entre documents et les téléchargements CSV supposent que l’arborescence du projet est conservée. `Data/` et `reports/` sont inclus dans le dépôt. La page autonome `artifacts/catalogue/index.html` est également incluse; les modèles entraînés, journaux et autres artefacts de calcul de `artifacts/` restent locaux et ne sont pas versionnés.
 
 ## Trois résultats à consulter
 
