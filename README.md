@@ -2,9 +2,9 @@
 
 **Les simulations ne mettent en évidence aucun avantage économique robuste.** Sur les deux années de développement, 2023 et 2024, aucune des 156 combinaisons de scénario et de graine conservant les paramètres de janvier ne dégage de gain net positif les deux années au coût de 0,1 ATR par transaction. La référence fondée sur les fréquences de classe obtient la plus faible perte logarithmique moyenne. Ces résultats ne prouvent pas que toute anticipation soit impossible.
 
-[Rapport annuel interactif](reports/annuel-v1/index.html) · [Synthèse annuelle](reports/annuel-v1/SYNTHESE.md) · [Rapport initial et graphiques](reports/recherche-v2/index.html) · [Catalogue interactif](artifacts/catalogue/index.html) · [Matrice de couverture](docs/COUVERTURE.md) · [État de reprise](docs/ETAT.md)
+[Rapport annuel interactif](reports/annuel-v1/index.html) · [Synthèse annuelle](reports/annuel-v1/SYNTHESE.md) · [Rapport initial et graphiques](reports/recherche-v2/index.html) · [Documentation du catalogue](docs/CATALOGUE.md) · [Matrice de couverture](docs/COUVERTURE.md) · [État de reprise](docs/ETAT.md)
 
-Les pages HTML s’ouvrent localement sans réseau. Les liens entre documents et les téléchargements CSV supposent que l’arborescence du projet est conservée. Les données historiques, les modèles et les simulations restent sur la machine du projet.
+Les pages HTML s’ouvrent localement sans réseau. Les liens entre documents et les téléchargements CSV supposent que l’arborescence du projet est conservée. `Data/` et `reports/` sont inclus dans le dépôt; les modèles entraînés, journaux et artefacts intermédiaires de `artifacts/` restent locaux et ne sont pas versionnés.
 
 ## Trois résultats à consulter
 
@@ -23,7 +23,7 @@ Les variables sont datées à la clôture et le premier prix d’entrée retenu 
 | Parcours court | Juillet 2022, dix jours d’apprentissage puis calibration et trois jours observés | [Contrôle fonctionnel CPU](reports/smoke-cpu/index.html) |
 | Recherche initiale | 45 jours puis cinq jours de calibration, cinq jours observés début janvier 2023 et 2024, graines 42 et 137 | [86 scénarios, dont 61 prévisionnistes](docs/REGISTRE.md). Les 204 entraînements de la partie neuronale incluent les ablations. |
 | Validation progressive | Historique croissant ou fenêtres glissantes, 1 372 plis couvrant 2023 et 2024 | [82 essais de référence](docs/LONG.md). Aucun double succès annuel. |
-| Politiques | Prédictions chronologiques sur 2023, politiques figées en 2024 | [16 bilans](artifacts/rl_recheck/results.csv). Douze abstentions dans la projection commune, quatre pertes. |
+| Politiques | Prédictions chronologiques sur 2023, politiques figées en 2024 | 16 bilans locaux non versionnés. Douze abstentions dans la projection commune, quatre pertes. |
 | Prolongement de 90 jours | À partir du 6 janvier de chaque année, sans nouvel ajustement | [244 bilans](reports/annuel-v1/90-jours.csv). Les deux succès sur les deux fenêtres échouent au stress de 0,2 ATR. |
 | Années entières | 2023 et 2024, poids et seuils de janvier figés | [312 bilans](reports/annuel-v1/results.csv), dont 9 positifs et 16 sans transaction. Les 11 écarts significatifs après correction de Holm correspondent tous à des pertes nettes. |
 
@@ -79,7 +79,7 @@ python -m vol25 report --run-id recherche-v2
 python -m vol25 evaluate --frozen artifacts/recherche-v2/frozen.json
 ```
 
-La dernière commande consigne un refus explicite dans [refusal.json](artifacts/refusal.json). Aucun test final n’est consommé. Les flux Deriv et MT5 restent désactivés. Les tests de connecteurs et la mesure locale recourent à des flux simulés. Les détails de l’interface et les limites de compatibilité du terminal Windows sont dans [DONNEES](docs/DONNEES.md).
+La dernière commande consigne un refus explicite dans le fichier local `artifacts/refusal.json`. Aucun test final n’est consommé. Les flux Deriv et MT5 restent désactivés. Les tests de connecteurs et la mesure locale recourent à des flux simulés. Les détails de l’interface et les limites de compatibilité du terminal Windows sont dans [DONNEES](docs/DONNEES.md).
 
 ### Détecteur et prolongements
 
@@ -108,7 +108,7 @@ Les deux plans de prolongement renvoient au manifeste `recherche-v2` présent su
 
 ## Calcul et traçabilité
 
-Le [banc d’inférence](docs/BANC_INFERENCE.md) conserve dans [best.json](artifacts/banc_inference/best.json) les réglages stables mesurés par modèle et par famille. Sur le pli de janvier 2024 et la graine 42, 347 configurations sur 364 respectent les seuils numériques et les signaux. Ces choix ne modifient pas les calculs gelés.
+Le [banc d’inférence](docs/BANC_INFERENCE.md) conserve dans le fichier local `best.json` les réglages stables mesurés par modèle et par famille. Sur le pli de janvier 2024 et la graine 42, 347 configurations sur 364 respectent les seuils numériques et les signaux. Ces choix ne modifient pas les calculs gelés.
 
 Les [mesures de calcul](docs/CALCUL.md) ont été réalisées sur 32 cœurs physiques, 64 threads, 1 006,9 Gio de mémoire et quatre NVIDIA L40S. Le profil de recherche limite la concurrence à quatre travailleurs. Le débit mesuré sur le banc d’attention est multiplié par 3,73 pour des tâches indépendantes et par 1,12 pour un entraînement distribué. Ces facteurs ne s’appliquent pas automatiquement à la campagne. La comparaison du scanner favorise le calcul séquentiel. Les expériences de [découverte](docs/DECOUVERTE.md) et les réseaux temporels sont des variantes compactes documentées.
 
