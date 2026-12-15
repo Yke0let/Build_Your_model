@@ -1,0 +1,13 @@
+{
+  "id":"annuel-v1",
+  "source":"recherche-v2",
+  "manifest":"afcebab011deb0a349d149d6729dafdeef3c6cb3b022dbcc269757de1b29055f",
+  "nature":"Étude exploratoire après les comparaisons sur 5 et 90 jours. Les mêmes observations y figurent aussi. Les paramètres de janvier, le calibrage et les seuils restent figés durant chaque année.",
+  "years":[2023,2024], "seeds":[42,137],
+  "methods":61, "rules":10, "variants":7,
+  "cost":0.1,"stress":0.2, "bootstrap_reps":50000, "block":7,
+  "budget":7, "workers":4, "max_seconds_per_job":1800, "batch_size":512,
+  "ram_gb":128, "disk_gb":10,
+  "primary":"Différence de gain net par jour contre 32 calendriers appariés. Holm sur 312 lignes. Vérifier les deux années et le coût doublé.",
+  "secondary":"Perte logarithmique appariée par jour contre la fréquence de classe historique. Holm séparé sur 244 lignes. Un score de prévision ne valide pas une politique."
+}

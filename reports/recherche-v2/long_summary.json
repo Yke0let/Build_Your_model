@@ -1,0 +1,22 @@
+{
+  "profiles": 82,
+  "periods": [
+    2023,
+    2024
+  ],
+  "seeds": [
+    42,
+    137
+  ],
+  "minutes_per_year": {
+    "2023": 525389,
+    "2024": 526903
+  },
+  "folds": 1372,
+  "workers": 6,
+  "inputs": "b807b202d47c6e506df49eb38a2be156dce5a53050ed061be2fb2f2f9763b707",
+  "version": "5fc3850fe6ef5691",
+  "seconds": 8.066270908340812,
+  "eligible": false,
+  "test_consumed": false
+}

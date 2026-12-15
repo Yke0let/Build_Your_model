@@ -1,0 +1,12 @@
+{
+  "version": 1, "symbol":"Volatility 25 (1s) Index", "calendar": "UTC",
+  "first_day":"2020-06-04", "validation":"2023-01-01", "selection":"2024-01-01",
+  "reserved":"2025-01-01", "eligible":false,
+  "reason":"Antériorité des exemples de conception non certifiée. Aucun segment ultérieur fourni. Suivi prospectif fictif requis.",
+  "horizons":[30,60,240], "primary":60, "target":2.0, "stop":1.0, "pullback":1.0, "cadence":60,
+  "scales":[1,5,15,60,240], "embargo_minutes":241,
+  "alert_quantile":0.99, "cost_atr":[0.0,0.05,0.1,0.2],
+  "primary_cost":0.1, "min_episodes":385, "alpha":0.05,"bootstrap_block_days":7,
+  "smoke":{"days":10,"observe":3,"epochs":1,"batch_size":128,"max_train":4096,"seeds":[42],"max_trials":4,"workers":2,"seconds":900,"ram_gb":16,"disk_gb":2},
+  "research":{"days":45,"observe":5,"epochs":3,"batch_size":256,"max_train":65536,"seeds":[42,137],"max_trials":4,"workers":4,"seconds":10800,"ram_gb":160,"disk_gb":40}
+}

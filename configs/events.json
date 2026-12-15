@@ -1,0 +1,18 @@
+{
+  "horizons": [30, 60, 240],
+  "target": 2.0,
+  "adverse": 1.0,
+  "pullback": 1.0,
+  "scale": {
+    "atr": {"period": 14, "closed_minutes": 15},
+    "relative": 0.001,
+    "quantile": 0.6,
+    "point_size": null
+  },
+  "snapshots": [0, 5, 15, 60],
+  "research": {
+    "train_start": "2022-01-01",
+    "validation_start": "2023-01-01",
+    "end": "2024-01-01"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "root": "Data",
+  "out": "artifacts/audit",
+  "scales": ["M1", "M5", "M15", "H1", "H4"],
+  "partial": false,
+  "start": "2020-06-04",
+  "end": "2020-06-06"
+}

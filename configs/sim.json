@@ -1,0 +1,17 @@
+{
+  "execution": {
+    "cost": 0.1,
+    "target": 2.0,
+    "stop": 1.0,
+    "horizon": 60,
+    "latency": 1,
+    "entry": "immediate",
+    "optimistic": false,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "holding": 0.0,
+    "pullback": 0.25,
+    "pending_minutes": 5
+  },
+  "rl": {"smoke_steps":128,"research_steps":2048,"seed":42}
+}

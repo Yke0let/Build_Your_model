@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux années de simulation · Volatility 25 (1s)</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:#152e3c;background:#f3f5f3;margin:0}
+header{background:#102d3a;color:white;padding:36px 0}main,.wrap{margin:auto;width:min(1150px,93%)}h1{font-size:clamp(1.7rem,5vw,3.5rem);line-height:1.07;letter-spacing:-.04em;margin:22px 0}h2{font-size:1.4rem;letter-spacing:-.02em;margin:6px 0 16px}header p{max-width:720px;color:#d7e6ed}p{max-width:78ch}small{color:#435d67}
+nav,form{display:flex;gap:12px;flex-wrap:wrap;align-items:center}nav a{color:#a6efda;text-underline-offset:4px;font-size:.91rem}.tag{font-size:.77rem;letter-spacing:.12em;color:#a6efda;text-transform:uppercase;font-weight:bold}
+section{background:white;border:1px solid #d9e2e2;border-radius:14px;padding:clamp(14px,3vw,28px);margin:22px 0}label{color:#39565d;font-weight:600;font-size:.86rem;min-width:0}
+select,button,input{font:inherit;color:inherit;padding:7px 12px;background:white;border:1px solid #adbfc5;border-radius:6px;max-width:100%}select,input{display:block;margin-top:4px}button{cursor:pointer}button:hover,button:focus{background:#d9f0ec}button:focus-visible,select:focus-visible{outline:3px solid #155db5}
+#values{display:grid;grid-template-columns:repeat(auto-fit,minmax(149px,1fr));gap:9px;margin:17px 0}#values div{background:#eff5f4;border-radius:7px;padding:10px 13px}strong{display:block;font-variant-numeric:tabular-nums;font-size:1.35rem;font-weight:650}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem}b{color:#087561}i{color:#974a1e;font-style:normal}.scroll{overflow:auto;max-height:510px;margin:16px 0}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:.88rem}th,td{padding:9px;white-space:nowrap;border-bottom:1px solid #edeeed}th{position:sticky;top:0;background:#e2efee;z-index:1}td:first-child,th:first-child{text-align:left}td button{padding:4px 8px}tr.active{background:#e8f6f3}svg{width:100%;display:block;margin:.6rem 0}text{font:13px system-ui;fill:#3f5560}summary{font-size:1.2rem;font-weight:bold;cursor:pointer}footer{padding:0 0 36px}a{color:#116657}
+@media(max-width:550px){#values{grid-template-columns:repeat(2,1fr)}section{padding:13px}label{width:100%}select,input{width:100%}header{padding:24px 0}.legend{gap:7px}.scroll{max-height:405px}}
+</style>
+<header><div class="wrap"><div class="tag">Volatility 25 (1s) · Recherche exploratoire · M1 UTC</div>
+<h1>Les signaux à l’épreuve<br>de deux années complètes</h1>
+<p>Les modèles de janvier conservent leurs poids et leurs seuils jusqu’en décembre. La même expérience est menée en 2023 et en 2024, avec deux graines.</p>
+<nav><a href="results.csv" download>312 bilans CSV</a><a href="90-jours.csv" download>90 jours CSV</a><a href="risque.csv" download>Risques CSV</a><a href="sorties.csv" download>Sorties CSV</a><a href="../recherche-v2/index.html">Étude initiale</a><a href="../../artifacts/catalogue/index.html">Catalogue</a></nav>
+</div></header>
+<main>
+<section><h2>Ce que montrent les résultats</h2>@@TEXT@@</section>
+<section id="panel"><h2>Comparer les gains cumulés en ATR</h2>
+<form onsubmit="return false">
+<label>Scénario<select id="model"></select></label>
+<label>Année UTC<select id="year"><option>2024</option><option>2023</option></select></label>
+<label>Graine<select id="seed"><option>42</option><option>137</option></select></label>
+</form>
+<div id="values" aria-live="polite"></div>
+<div class="legend"><b>━ Scénario simulé</b><i>┄ Moyenne des 32 témoins appariés</i></div>
+<svg id="chart" role="img" aria-label="Gain net cumulé au fil des jours"></svg>
+<small>Le graphique additionne les résultats réalisés à la fin de chaque journée UTC, après un coût de 0,1 ATR par transaction. La perte maximale depuis un sommet est mesurée transaction par transaction.</small>
+</section>
+<section><h2>Examiner les 312 bilans annuels</h2>
+<form onsubmit="return false">
+<label>Famille<select id="group"><option value="">Toutes les familles</option>@@GROUPS@@</select></label>
+<label>Nom<input id="search" type="search" placeholder="Ex. cross"></label>
+<label>Classement<select id="sort"><option value="name">Nom</option><option value="net">Net décroissant</option><option value="logloss">Perte log croissante</option><option value="p_holm">p ajustée croissante</option></select></label>
+<output id="count"></output></form>
+<div class="scroll" tabindex="0" role="region" aria-label="Tableau des simulations">
+<table><thead><tr><th>Scénario</th><th>Année</th><th>Graine</th><th>Transactions</th><th>Brut</th><th>Net</th><th>Coût doublé</th><th>Écart / j</th><th>p Holm</th><th>Perte log</th><th>AP ↓</th><th>AP ↑</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>Choisissez un nom pour afficher sa courbe. Les montants sont en ATR. L’écart est le supplément de gain net par jour face aux témoins. AP désigne la précision moyenne par sens. Les tirets indiquent des métriques indisponibles.</small>
+</section>
+<section><details open><summary>Protocole, robustesse et limites</summary>@@NOTES@@</details></section>
+<footer>Analyse locale sans ordre réel · <a href="SYNTHESE.md">Synthèse</a> · <a href="provenance.json">Empreintes</a> · <a href="../../docs/COUVERTURE.md">Couverture</a></footer>
+</main>
+<script>
+const data=@@DATA@@,equity=@@EQUITY@@,el=id=>document.getElementById(id)
+const fmt=(x,n=2)=>x==null?'—':x.toLocaleString('fr-FR',{minimumFractionDigits:n,maximumFractionDigits:n})
+const models=el('model'), year=el('year'),seed=el('seed')
+for(const name of new Set(data.map(d=>d.name)))models.add(new Option(name,name))
+models.value='stacking'
+function current(){return data.find(d=>d.name===models.value&&d.year==year.value&&d.seed==seed.value)}
+function draw(){
+ const d=current(), series=equity[d.name+'_'+d.year+'_'+d.seed].map(s=>[0,...s])
+ const svg=el('chart'),w=Math.max(285,svg.clientWidth),h=w<500?225:275,left=56
+ const mn=Math.min(...series.flat()),mx=Math.max(...series.flat()),gap=Math.max((mx-mn)*.09,.5)
+ const x=i=>left+(w-left-16)*i/(series[0].length-1),y=v=>12+(h-45)*(mx+gap-v)/(mx-mn+gap*2)
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ let out='<title>'+d.name+' · '+d.year+' · '+d.seed+'</title>'
+ const ticks=mn===mx?[-.5,0,.5]:[mn,(3*mn+mx)/4,(mn+mx)/2,(mn+3*mx)/4,mx]
+ for(const v of ticks)out+='<line x1="'+left+'" x2="'+(w-10)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#d9e2e4"/><text x="1" y="'+(y(v)+4)+'">'+fmt(v,Math.abs(v)>99?0:1)+'</text>'
+ for(let m=0;m<12;m+=w<500?3:2){
+ const a=new Date(Date.UTC(d.year,m,1)),i=(a-Date.UTC(d.year,0,1))/86400000
+ out+='<text x="'+x(i)+'" y="'+(h-6)+'">'+a.toLocaleString('fr-FR',{month:'short',timeZone:'UTC'})+'</text>'
+ }
+ for(const j of [1,0])out+='<path fill="none" stroke="'+(j?'#a75222':'#087561')+'" stroke-width="2" stroke-dasharray="'+(j?'5 3':'none')+'" d="'+series[j].map((v,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2)).join('')+'"/>'
+ svg.innerHTML=out
+ el('values').innerHTML=[['Net',fmt(d.net)],['Coût doublé',fmt(d.stress_net)],['Transactions',fmt(d.trades,0)],['Exposition',fmt(100*d.exposure,1)+' %'],['Perte maximale',fmt(d.max_drawdown)],['p ajustée',fmt(d.p_holm,4)]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')
+}
+function listing(){
+ const group=el('group').value,text=el('search').value.trim().toLowerCase(),key=el('sort').value
+ const a=data.filter(d=>(!group||group===d.group)&&d.name.toLowerCase().includes(text))
+ if(key!=='name')a.sort((l,r)=>((l[key]??Infinity)-(r[key]??Infinity))*(key==='net'?-1:1))
+ el('count').textContent=a.length+' / '+data.length
+ const table=el('rows'),active=current()
+ table.replaceChildren()
+ for(const d of a){
+ const tr=table.insertRow(),button=document.createElement('button')
+ if(active===d)tr.className='active'
+ button.textContent=d.name
+ button.onclick=()=>{models.value=d.name;year.value=d.year;seed.value=d.seed;draw();listing();el('panel').scrollIntoView()}
+ tr.insertCell().append(button)
+ for(const v of [d.year,d.seed,fmt(d.trades,0),fmt(d.gross),fmt(d.net),fmt(d.stress_net),fmt(d.mean,3),fmt(d.p_holm,4),fmt(d.logloss,4),fmt(d.pr_auc_bas,4),fmt(d.pr_auc_haut,4)])tr.insertCell().textContent=v
+ }}
+for(const control of [models,year,seed])control.onchange=()=>{draw();listing()}
+for(const k of ['sort','group','search'])el(k).oninput=listing
+window.addEventListener('resize',draw);draw();listing()
+</script></html>

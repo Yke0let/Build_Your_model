@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vol25"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["numpy","pandas","pyarrow","scipy","scikit-learn","torch","numba","xgboost","lightgbm","gymnasium","stable-baselines3","optuna","matplotlib","psutil","websockets>=14","joblib","filelock"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 105

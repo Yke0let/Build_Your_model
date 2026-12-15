@@ -1,0 +1,14 @@
+{
+  "cpu_cap": 16,
+  "ram_cap_gib": 60,
+  "worker_gib": 4,
+  "batch_size": 256,
+  "sequence_length": 48,
+  "samples": 4096,
+  "repeats": 3,
+  "seed": 42,
+  "max_logit_delta": 0.02,
+  "timeout_s": 360,
+  "omp_threads": 2,
+  "compile_threads": 2
+}
