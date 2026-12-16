@@ -1,0 +1,52 @@
+{
+  "null": {
+    "down": {
+      "train": 1891,
+      "test": 2048,
+      "base": 0.3603515625,
+      "auc": 0.48528775936614327,
+      "brier": 0.23147524357963944,
+      "leaked_auc": 1.0
+    },
+    "up": {
+      "train": 1891,
+      "test": 2048,
+      "base": 0.34619140625,
+      "auc": 0.4742992844585405,
+      "brier": 0.22661045217043485,
+      "leaked_auc": 1.0
+    },
+    "synthetic_only": true,
+    "seed": 42,
+    "injected": false,
+    "trades": 0,
+    "rejected": 0,
+    "net": 0.0,
+    "leak_rejected": true
+  },
+  "positive": {
+    "down": {
+      "train": 1891,
+      "test": 2048,
+      "base": 0.482421875,
+      "auc": 0.9880786418149874,
+      "brier": 0.04828285811617203,
+      "leaked_auc": 1.0
+    },
+    "up": {
+      "train": 1891,
+      "test": 2048,
+      "base": 0.4931640625,
+      "auc": 0.9855376867166485,
+      "brier": 0.04684538030153063,
+      "leaked_auc": 1.0
+    },
+    "synthetic_only": true,
+    "seed": 42,
+    "injected": true,
+    "trades": 1990,
+    "rejected": 0,
+    "net": 30417019.390000004,
+    "leak_rejected": true
+  }
+}

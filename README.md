@@ -12,7 +12,17 @@
 - [État persistant et procédure de reprise](docs/ETAT.md)
 - [Guide complet d’installation et d’exécution](README.md)
 
-Les pages HTML s’ouvrent localement sans réseau. Les liens entre documents et les téléchargements CSV supposent que l’arborescence du projet est conservée. `Data/` et `reports/` sont inclus dans le dépôt. La page autonome `artifacts/catalogue/index.html` est également incluse; les modèles entraînés, journaux et autres artefacts de calcul de `artifacts/` restent locaux et ne sont pas versionnés.
+### Livrables V2 · seuil exploratoire de 16 000
+
+- [Rapport HTML interactif et rejeu H4](reports/v2_16000/research/index.html)
+- [Synthèse scientifique](reports/v2_16000/research/SYNTHESE.md)
+- [Catalogue des motifs neuronaux](artifacts/v2_16000/research/families/index.html)
+- [Consultation graphique des voisins](artifacts/v2_16000/tab_tests/research/index.html)
+- [Matrice exhaustive de couverture](docs/v2_16000/COUVERTURE.md)
+- [État persistant du projet](docs/v2_16000/ETAT.md)
+- [Guide de reproduction et commandes](docs/v2_16000/README.md)
+
+Les pages HTML s’ouvrent localement sans réseau. Les liens entre documents et les téléchargements supposent que l’arborescence du projet est conservée. `Data/` et `reports/` sont inclus dans le dépôt. Les pages détaillées des catalogues V1 et V2 sont incluses; les modèles entraînés, journaux et autres artefacts de calcul de `artifacts/` restent locaux et ne sont pas versionnés.
 
 ## Trois résultats à consulter
 

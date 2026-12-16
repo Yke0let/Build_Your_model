@@ -1,0 +1,124 @@
+{
+  "original_and_protocol": 150,
+  "profiles": [
+    {
+      "profile": "smoke",
+      "resume": "8467df26b00d4418b559b846d22bab75",
+      "cached": [
+        "prices",
+        "audit",
+        "probe",
+        "catalogue",
+        "labels",
+        "splits",
+        "native",
+        "reference",
+        "neural",
+        "witness",
+        "tabular",
+        "scores",
+        "portfolio",
+        "families",
+        "evaluation",
+        "report"
+      ],
+      "M1": 654956,
+      "sides": 48,
+      "clusters": 10,
+      "disjoint": 96,
+      "trials": [
+        {
+          "year": 2022,
+          "seed": 42,
+          "decisions": 129600,
+          "trades_all": 1291,
+          "scenarios": 102,
+          "entries": 12,
+          "crossed": 4,
+          "realized_net": 1,
+          "net": -8754.079999999998
+        }
+      ],
+      "holm_tests": 119,
+      "holm_significant": 0,
+      "positive_and_significant": 0,
+      "sealed": "07aab29b3e6a42860b4b1419fafb68387c0c9943c505301b7f50cb45973e478a"
+    },
+    {
+      "profile": "research",
+      "resume": "085bd6fd0804448eac122dd13ff04b91",
+      "cached": [
+        "prices",
+        "audit",
+        "probe",
+        "catalogue",
+        "labels",
+        "splits",
+        "native",
+        "reference",
+        "neural",
+        "witness",
+        "tabular",
+        "scores",
+        "portfolio",
+        "families",
+        "evaluation",
+        "report"
+      ],
+      "M1": 2406904,
+      "sides": 195,
+      "clusters": 69,
+      "disjoint": 413,
+      "trials": [
+        {
+          "year": 2023,
+          "seed": 42,
+          "decisions": 525389,
+          "trades_all": 30821,
+          "scenarios": 105,
+          "entries": 87,
+          "crossed": 13,
+          "realized_net": 5,
+          "net": -288179.15
+        },
+        {
+          "year": 2023,
+          "seed": 137,
+          "decisions": 525389,
+          "trades_all": 29453,
+          "scenarios": 105,
+          "entries": 87,
+          "crossed": 14,
+          "realized_net": 5,
+          "net": -286282.18
+        },
+        {
+          "year": 2024,
+          "seed": 42,
+          "decisions": 526903,
+          "trades_all": 9420,
+          "scenarios": 105,
+          "entries": 88,
+          "crossed": 14,
+          "realized_net": 10,
+          "net": -137024.96999999997
+        },
+        {
+          "year": 2024,
+          "seed": 137,
+          "decisions": 526903,
+          "trades_all": 8368,
+          "scenarios": 105,
+          "entries": 78,
+          "crossed": 15,
+          "realized_net": 5,
+          "net": -236703.44999999998
+        }
+      ],
+      "holm_tests": 978,
+      "holm_significant": 20,
+      "positive_and_significant": 0,
+      "sealed": "253ed597a681b2493bf26362000ac8a3fe1775b0a2859222ac212ac28a13ae66"
+    }
+  ]
+}

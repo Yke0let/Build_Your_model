@@ -1,0 +1,7 @@
+{
+  "id": "253ed597a681b2493bf26362000ac8a3fe1775b0a2859222ac212ac28a13ae66",
+  "manifest": "artifacts/v2_16000/research/frozen/253ed597a681b2493bf26362000ac8a3fe1775b0a2859222ac212ac28a13ae66.json",
+  "consumed": false,
+  "status": "bloqué",
+  "reason": "Aucune période future inédite attestée. Aucune source de nouvelles cotations n'est ouverte."
+}

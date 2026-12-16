@@ -1,0 +1,38 @@
+{
+  "key": {
+    "inputs": {
+      "src/vol25/v2/directions.py": "98832fd90f92d7d8176bdf7bda844e36d6b570a3312de19372c9276bd996219a",
+      "src/vol25/v2/portfolio_engine.py": "50e2498bc0aa6220786b8ab1dbc03e14b9d9b858ff7d1459c807be2ac448512d",
+      "src/vol25/v2/units.py": "daeac3bc0a846b3612c81191bb283b7f1a7377f2b2cd140b7640549d7901c7f8",
+      "docs/v2_16000/protocole.json": "17d4581b069aef9f5679c51b06ba1ab6fb283ab286459e656d25fdc5c116b930",
+      "artifacts/v2_16000/research/bars.parquet": "f473419fcc0b3cb8bf3c3cd33aeda4c1250afbe6fe971e5f28d1a7216558bc8f",
+      "artifacts/v2_16000/research/splits/": "dir",
+      "artifacts/v2_16000/research/splits/2023.json": "83f7ae367dc0f0f2fbb2d4d601b9f2d4b85be5f712bf175483ffa3dc7e0f0fe1",
+      "artifacts/v2_16000/research/splits/2023.npz": "7a20dd0fd4f9c4323683cdc190aded05f716ae5466ad27f9c17e5697f74ed9e8",
+      "artifacts/v2_16000/research/splits/2024.json": "bf2ffa98036404ad9f58c490d2f5c2aeb2d95d6a6e372a3f12df89db36367cc7",
+      "artifacts/v2_16000/research/splits/2024.npz": "127526f0cf75ec1c573b054df8ca22f67e8552974eead22b20eefe1e3eb537a0",
+      "artifacts/v2_16000/research/portfolio/results.csv": "eb49840b5841f1a4ee1821cb86f1679dc7a6a2375b560689c9033817d2df06a9",
+      "artifacts/v2_16000/research/scores/2023/42/signals.parquet": "60c1c5e9e7e3e778d07ffc12bb1c7a2579337614b0405d23d69538638538fe25",
+      "artifacts/v2_16000/research/portfolio/2023/42/trades.parquet": "59a757ae94c79b2d4793a216d4e4c1bc00b39b5e153c7687c0c78708cca0b77d",
+      "artifacts/v2_16000/research/portfolio/2023/42/results.parquet": "266eeaa79858f2301b1b5b1ae8a6e1d794d139e51377f7c162b9a567dc6ac6b3",
+      "artifacts/v2_16000/research/scores/2023/137/signals.parquet": "0f1a4150e70f83d5945644a241cba9011208309db3a0f9580e697ce28356e636",
+      "artifacts/v2_16000/research/portfolio/2023/137/trades.parquet": "396195d801824f4106da16b9b5c3c1a26dc5c02551d7539f8f1f6d4621e3aee2",
+      "artifacts/v2_16000/research/portfolio/2023/137/results.parquet": "1d60c279ce4ac4cc7768901b2444e09c09c9cf25caf96f3294125a53a7b65d39",
+      "artifacts/v2_16000/research/scores/2024/42/signals.parquet": "cc15acb2cfa9d6e43b299e174ebe2cdabbb3e12b84b2282539c4b010fd4354a1",
+      "artifacts/v2_16000/research/portfolio/2024/42/trades.parquet": "cd4d582414735ebddd07a78c76ec5d456afe1678793d2d96e79feba31f4b19c8",
+      "artifacts/v2_16000/research/portfolio/2024/42/results.parquet": "bd5b155a99703cb4ca427a373a2ee7b6555747b86ce8d6e33594bf2e59116db8",
+      "artifacts/v2_16000/research/scores/2024/137/signals.parquet": "6b3ab445de0cb6008c6319340809d6f66daf87a161ed47ad81d09908fb465c18",
+      "artifacts/v2_16000/research/portfolio/2024/137/trades.parquet": "1b62f268ebfd9fe225cb287ab77fe40013305d5736c494b2746f7f2dbb43cbf4",
+      "artifacts/v2_16000/research/portfolio/2024/137/results.parquet": "5197ef57069f350dd8936bbc844f068834afbf60310ccbfd310e89265b33c9dd"
+    },
+    "params": null,
+    "version": 1
+  },
+  "outputs": {
+    "artifacts/v2_16000/directions/research/summary.csv": "e8ed16f20c15acedaffc3449ee266886f8d660cc9c6089b5a559ceba1aec2669",
+    "artifacts/v2_16000/directions/research/draws.parquet": "8c4e4e5015cf25405c591df2b05a1d20bcbd2f66e2f9bddc9c691a261ac98434"
+  },
+  "completed": "2026-12-16T01:30:14.960+00:00",
+  "seconds": 10.506459096446633,
+  "session": "cf754af226a24b4ba5baf50eac62f7a4"
+}

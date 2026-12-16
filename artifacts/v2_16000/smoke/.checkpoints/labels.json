@@ -1,0 +1,23 @@
+{
+  "key": {
+    "inputs": {
+      "docs/v2_16000/protocole.json": "17d4581b069aef9f5679c51b06ba1ab6fb283ab286459e656d25fdc5c116b930",
+      "requirements.lock": "c6a5cb5aac209615db306b944e0cadcf21d03f0c0e4439ec69726c2b09e6e13a",
+      "src/vol25/v2/barriers.py": "377b0581334f4ef633ba4515c5e5b2ead9699cb7babf255145607455bb2a0243",
+      "src/vol25/v2/passage.py": "5dc90f52f441ca8c829c429b138c047309ce5e45ee8b8a4acfcd410b8de5ef4d",
+      "artifacts/v2_16000/smoke/bars.parquet": "371c935921fa1e0308f98e60dd56dbb202b0801c99fc30d92181a8481bc373b8"
+    },
+    "params": {
+      "profile": "smoke"
+    },
+    "version": 1
+  },
+  "outputs": {
+    "artifacts/v2_16000/smoke/labels/": "dir",
+    "artifacts/v2_16000/smoke/labels/down.parquet": "6f2bbff43118df42387bde54eef6554c14e758ac8f96a09910e90621272372e2",
+    "artifacts/v2_16000/smoke/labels/up.parquet": "c9fdc2be21264b5a0f5c054143590d08496d290e8996fda16b777971e6edb340"
+  },
+  "completed": "2026-12-15T21:35:17.972+00:00",
+  "seconds": 6.340851850807667,
+  "session": "c70b6a8902d24fcda5f6ab5e351e4c89"
+}

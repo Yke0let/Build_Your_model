@@ -1,0 +1,21 @@
+{
+ "id":"unifie-16000-r1", "symbol":"Volatility 25 (1s) Index",
+ "unit":"price_units","unit_status":"provisoire","steps_per_unit":100,
+ "operator":">","threshold":16000,"adverse":8000,"trailing":8000,
+ "levels":[4000,8000,16000],"adaptive":"3 ATR14 H4","pivot_main":8000,
+ "horizon":20160,"horizons":[240,720,1440,4320,10080,20160,40320],
+ "latency_minutes":1,"calendar":"UTC","start":"2020-06-04","excluded_from":"2025-01-01",
+ "entry":"i+2 après clôture M1 i, prix open, barres contiguës",
+ "episode":"union transitive des intervalles de succès [entrée, résolution[ par sens, calcul séparé par pli",
+ "secondary":"sélection gloutonne par résolution croissante des fenêtres gagnantes sans chevauchement, deux sens réunis",
+ "costs":[0,50,100,200],"cost":100,"cost_basis":"hypothèse aller-retour additive en unités de prix",
+ "embargo_minutes":40321,"block_days":28,"bootstrap":20000,"alpha":0.05,
+ "smoke":{"start":"2021-01-01","folds":[2022],"stop":"2022-04-01","seeds":[42],"epochs":2,"budget":1024},
+ "research":{"start":"2020-06-04","folds":[2023,2024],"stop":"2025-01-01","seeds":[42,137],"epochs":5,"budget":8192},
+ "calibration_days":90,"alert_quantile":0.99,"conflict":"plus forte probabilité parmi les franchissements, égalité abstention",
+ "windows_months":[3,6,12,24,0],"updates":["frozen","monthly","weekly"],
+ "models":["frequency","rules","logit","lightgbm","knn","siamese","ts2vec","triplet","supcon","hazard","lstm","tcn","patchtst","cross","mamba"],
+ "primary_metric":"net par jour UTC avec coûts et jours inactifs, contre calendriers de référence, Holm par famille",
+ "conclusion":"aucun bénéfice confirmé sans validation distincte et frais vérifiés, montant en unités de prix, jamais en devise",
+ "devices":4,"cpu_workers":12,"disk_gb":75,"ram_gb":220
+}

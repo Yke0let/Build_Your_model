@@ -1,0 +1,7 @@
+{
+  "id": "07aab29b3e6a42860b4b1419fafb68387c0c9943c505301b7f50cb45973e478a",
+  "manifest": "artifacts/v2_16000/smoke/frozen/07aab29b3e6a42860b4b1419fafb68387c0c9943c505301b7f50cb45973e478a.json",
+  "consumed": false,
+  "status": "bloqué",
+  "reason": "Aucune période future inédite attestée. Aucune source de nouvelles cotations n'est ouverte."
+}

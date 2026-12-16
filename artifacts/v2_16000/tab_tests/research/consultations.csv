@@ -1,0 +1,17 @@
+year,seed,side,method,title,alerts,direct,missing,calibrated,pages
+2023,42,down,knn,2023 · graine 42 · knn · baisse,91927,5498,19120,True,6
+2023,42,down,kit_pair,2023 · graine 42 · kit_pair · baisse,92825,4930,16836,True,6
+2023,137,down,knn,2023 · graine 137 · knn · baisse,83077,5498,13129,True,6
+2023,137,down,kit_pair,2023 · graine 137 · kit_pair · baisse,83271,3251,12615,True,6
+2024,42,down,knn,2024 · graine 42 · knn · baisse,26850,0,2757,True,2
+2024,42,down,kit_pair,2024 · graine 42 · kit_pair · baisse,26850,0,4467,True,2
+2024,137,down,knn,2024 · graine 137 · knn · baisse,16572,0,1782,True,2
+2024,137,down,kit_pair,2024 · graine 137 · kit_pair · baisse,16572,0,3479,True,2
+2023,42,up,knn,2023 · graine 42 · knn · hausse,48774,2839,6079,True,4
+2023,42,up,kit_pair,2023 · graine 42 · kit_pair · hausse,49644,2543,7730,True,4
+2023,137,up,knn,2023 · graine 137 · knn · hausse,44757,2839,5796,True,3
+2023,137,up,kit_pair,2023 · graine 137 · kit_pair · hausse,45339,1995,5230,True,3
+2024,42,up,knn,2024 · graine 42 · knn · hausse,9087,2759,1075,True,1
+2024,42,up,kit_pair,2024 · graine 42 · kit_pair · hausse,9520,2984,575,True,1
+2024,137,up,knn,2024 · graine 137 · knn · hausse,6556,2759,677,True,1
+2024,137,up,kit_pair,2024 · graine 137 · kit_pair · hausse,6763,2746,318,True,1

@@ -1,0 +1,208 @@
+{
+  "simulation": "sans signal",
+  "donnees_de_marche": false,
+  "resultats": [
+    {
+      "sens": 1,
+      "unite": "price_units",
+      "pas_par_unite": 1,
+      "horizon_M1": 20160,
+      "k": 16,
+      "graine": 0,
+      "coupure_minute_UTC": 27976320,
+      "groupes_apprentissage": 72,
+      "decisions_test": 24,
+      "groupes_test": 24,
+      "lignes_purgees": 0,
+      "statuts_test": {
+        "-1": 0,
+        "0": 6,
+        "1": 5,
+        "2": 13,
+        "3": 0
+      },
+      "non_entraines": {},
+      "observations_par_intervalle": [
+        72,
+        72,
+        72,
+        71,
+        64,
+        50
+      ],
+      "echeances": [
+        240,
+        720,
+        1440,
+        4320,
+        10080,
+        20160
+      ],
+      "scores_par_decision": {
+        "base": {
+          "couverture": 1.0,
+          "scenario_cible_derniere": {
+            "n": 24,
+            "brier": 0.18422067901234565
+          },
+          "scenario_cible_premiere": {
+            "n": 24,
+            "brier": 0.18422067901234565
+          }
+        },
+        "risques": {
+          "couverture": 1.0,
+          "scenario_cible_derniere": {
+            "n": 24,
+            "brier": 0.2084215421974506
+          },
+          "scenario_cible_premiere": {
+            "n": 24,
+            "brier": 0.2084215421974506
+          }
+        },
+        "euclidien": {
+          "couverture": 1.0,
+          "scenario_cible_derniere": {
+            "n": 24,
+            "brier": 0.18684895833333334
+          },
+          "scenario_cible_premiere": {
+            "n": 24,
+            "brier": 0.18684895833333334
+          }
+        },
+        "siamois": {
+          "couverture": 1.0,
+          "scenario_cible_derniere": {
+            "n": 24,
+            "brier": 0.23616536458333334
+          },
+          "scenario_cible_premiere": {
+            "n": 24,
+            "brier": 0.23616536458333334
+          }
+        }
+      },
+      "sorties_sur_entrees_identiques_synthetiques": {
+        "apprise": {
+          "pas_median": 1.0,
+          "gain_net_fictif_moyen": -232.875
+        },
+        "echeance": {
+          "pas_median": 84.0,
+          "gain_net_fictif_moyen": 1193.75
+        },
+        "barrieres": {
+          "pas_median": 52.5,
+          "gain_net_fictif_moyen": 530.7916666666666
+        },
+        "suiveuse": {
+          "pas_median": 36.0,
+          "gain_net_fictif_moyen": 94.25
+        }
+      }
+    },
+    {
+      "sens": -1,
+      "unite": "price_units",
+      "pas_par_unite": 1,
+      "horizon_M1": 20160,
+      "k": 16,
+      "graine": 0,
+      "coupure_minute_UTC": 27976320,
+      "groupes_apprentissage": 72,
+      "decisions_test": 24,
+      "groupes_test": 24,
+      "lignes_purgees": 0,
+      "statuts_test": {
+        "-1": 0,
+        "0": 6,
+        "1": 5,
+        "2": 13,
+        "3": 0
+      },
+      "non_entraines": {},
+      "observations_par_intervalle": [
+        72,
+        72,
+        72,
+        72,
+        63,
+        48
+      ],
+      "echeances": [
+        240,
+        720,
+        1440,
+        4320,
+        10080,
+        20160
+      ],
+      "scores_par_decision": {
+        "base": {
+          "couverture": 1.0,
+          "scenario_cible_derniere": {
+            "n": 24,
+            "brier": 0.1666666666666667
+          },
+          "scenario_cible_premiere": {
+            "n": 24,
+            "brier": 0.1666666666666667
+          }
+        },
+        "risques": {
+          "couverture": 1.0,
+          "scenario_cible_derniere": {
+            "n": 24,
+            "brier": 0.22300848290010786
+          },
+          "scenario_cible_premiere": {
+            "n": 24,
+            "brier": 0.22300848290010786
+          }
+        },
+        "euclidien": {
+          "couverture": 1.0,
+          "scenario_cible_derniere": {
+            "n": 24,
+            "brier": 0.19124348958333334
+          },
+          "scenario_cible_premiere": {
+            "n": 24,
+            "brier": 0.19124348958333334
+          }
+        },
+        "siamois": {
+          "couverture": 1.0,
+          "scenario_cible_derniere": {
+            "n": 24,
+            "brier": 0.3172200520833333
+          },
+          "scenario_cible_premiere": {
+            "n": 24,
+            "brier": 0.3172200520833333
+          }
+        }
+      },
+      "sorties_sur_entrees_identiques_synthetiques": {
+        "apprise": {
+          "pas_median": 1.0,
+          "gain_net_fictif_moyen": 534.1666666666666
+        },
+        "echeance": {
+          "pas_median": 84.0,
+          "gain_net_fictif_moyen": -1393.75
+        },
+        "barrieres": {
+          "pas_median": 57.5,
+          "gain_net_fictif_moyen": 524.2083333333334
+        },
+        "suiveuse": {
+          "pas_median": 50.5,
+          "gain_net_fictif_moyen": 1004.8333333333334
+        }
+      }
+    }
+  ]
+}

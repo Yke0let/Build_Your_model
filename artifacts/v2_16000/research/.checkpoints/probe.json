@@ -1,0 +1,21 @@
+{
+  "key": {
+    "inputs": {
+      "docs/v2_16000/protocole.json": "17d4581b069aef9f5679c51b06ba1ab6fb283ab286459e656d25fdc5c116b930",
+      "requirements.lock": "c6a5cb5aac209615db306b944e0cadcf21d03f0c0e4439ec69726c2b09e6e13a",
+      "src/vol25/v2/runner.py": "d820031882b6b5be2485e308ac9ba1867b2dd45603d38c478dbc40b6ca6d6e41",
+      "configs/hpc.json": "aac6fd775ec840ba5082eee0dde547f6871c9443d0aabc53693127d959e27b09"
+    },
+    "params": {
+      "profile": "research"
+    },
+    "version": 1
+  },
+  "outputs": {
+    "artifacts/v2_16000/research/allocation/": "dir",
+    "artifacts/v2_16000/research/allocation/probe.json": "1a75c23ed86cce4072ed35ec93b7be11b485097868d556f2b9970965b2b4df9b"
+  },
+  "completed": "2026-12-16T01:22:17.809+00:00",
+  "seconds": 4.182367825880647,
+  "session": "f4b2f34403064e7cbafbb912542076b2"
+}

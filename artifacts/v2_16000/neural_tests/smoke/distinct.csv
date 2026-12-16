@@ -1,0 +1,9 @@
+year,seed,method,side,exact_checks,alternative_representatives,alternative_vote_changes,cpu_exact_recall,cpu_vote_changes,updates,groups,k,mixed_outcomes
+2022,42,siamese,down,512,0,0,1.0,0,17278,19,7,17278
+2022,42,siamese,up,512,0,0,1.0,0,17278,16,7,16681
+2022,42,triplet,down,512,0,0,1.0,0,17278,19,7,17058
+2022,42,triplet,up,512,0,0,1.0,0,17278,16,7,17095
+2022,42,supcon,down,512,0,0,1.0,0,17278,19,7,17277
+2022,42,supcon,up,512,0,0,1.0,0,17278,16,7,17269
+2022,42,ts2vec,down,512,0,0,1.0,0,17278,20,7,17278
+2022,42,ts2vec,up,512,0,0,1.0,0,17278,17,7,17109

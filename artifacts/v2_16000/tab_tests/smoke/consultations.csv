@@ -1,0 +1,5 @@
+year,seed,side,method,title,alerts,direct,missing,calibrated,pages
+2022,42,down,knn,2022 · graine 42 · knn · baisse,4195,289,19,False,1
+2022,42,down,kit_pair,2022 · graine 42 · kit_pair · baisse,4395,514,258,False,1
+2022,42,up,knn,2022 · graine 42 · knn · hausse,2317,0,544,True,1
+2022,42,up,kit_pair,2022 · graine 42 · kit_pair · hausse,2592,276,609,True,1

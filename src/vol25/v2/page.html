@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V25 · Impulsions de plus de 16 000</title>
+<style>
+:root{--ink:#17344a;--soft:#56707b;--field:#f5f5f0;--line:#d6e0df;--teal:#036e6b;--loss:#a14327}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--field);font-variant-numeric:tabular-nums}
+header{background:#112f43;color:white;padding:27px max(5vw,18px) 30px}main{width:min(1290px,92%);margin:auto;padding:10px 0 50px}
+h1,h2,p{margin:.45em 0}h1{font-size:clamp(26px,4vw,46px);font-weight:580;letter-spacing:-1.5px}h2{font-size:23px;letter-spacing:-.4px}
+header p{color:#cce1e2}.tag{color:#84dad0;font-size:12px;letter-spacing:2px;font-weight:bold;text-transform:uppercase}
+nav,.bar,.cards{display:flex;flex-wrap:wrap;align-items:center;gap:9px}nav{margin:17px 0;gap:18px}a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+section,.tile{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,25px);margin:14px 0}
+.tile{flex:1;min-width:145px;margin:0}.tile b{display:block;font-size:29px;color:var(--teal)}.tile span,small,.muted{color:var(--soft)}
+button,select,input{max-width:100%;background:white;border:1px solid #adbfbd;border-radius:7px;color:var(--ink);font:inherit;padding:7px 10px}
+button{cursor:pointer;font-weight:600}button.main{background:var(--teal);color:white;border-color:var(--teal)}
+button:hover,button:focus{box-shadow:0 0 0 2px #80c4b4}button:disabled{opacity:.46}
+.bar{margin:12px 0}.scroll{overflow:auto;max-height:440px;margin-top:14px}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:8px 10px;border-bottom:1px solid #e7eceb}
+th{position:sticky;top:0;background:#eaf1ef}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f2f7f7}.loss{color:var(--loss)}
+canvas{width:100%;height:335px;display:block;background:#f6f9f9;border-radius:8px}.label{padding:.6em .9em;background:#eaf5f1;border-left:4px solid var(--teal);margin:12px 0}
+#events{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}#events div{padding:8px;background:var(--field);border-radius:6px}
+@media(max-width:620px){.tile{min-width:42%}canvas{height:255px}section{padding:12px}nav{gap:10px;font-size:14px}}
+</style></head><body>
+<header><div class="tag">Volatility 25 (1s) &nbsp; / &nbsp; V2 + V2.1 &nbsp; / &nbsp; @PROFILE@</div><h1>Que reste-t-il après l’entrée&nbsp;?</h1>
+<p>Hausse ou baisse strictement supérieure à 16 000 avant une perte de 8 000, sous 14 jours.</p>
+<p>Unités de prix affiché provisoires · M1 en UTC · Frais simulés de 100 par aller-retour · 2025 verrouillée</p></header>
+<main><nav><a href="#catalogue">Rejeu H4</a><a href="#risk">Faisabilité</a><a href="#stats">Prévisions</a><a href="#net">Portefeuille</a><a href="../../../artifacts/v2_16000/@PROFILE@/families/index.html">Fiches de motifs ↗</a><a href="../../../artifacts/v2_16000/tab_tests/@PROFILE@/index.html">Voisins tabulaires ↗</a><a href="SYNTHESE.md">Synthèse ↗</a></nav>
+<div id="cards" class="cards"></div>
+<p id="balanced" class="label"></p><section id="catalogue"><h2>Catalogue des mouvements</h2><p class="muted">Le choix du passage est rétrospectif. Ce lecteur illustre le parcours et ne constitue pas une démonstration aveugle pour l’IRL. Les H4 incomplètes restent vides.</p>
+<div class="bar">
+<select id="mode" aria-label="Prix"><option value="hl">Hauts et bas</option><option value="close">Clôtures</option></select>
+<select id="level" aria-label="Retournement"></select><select id="year" aria-label="Année"></select>
+<select id="side" aria-label="Sens"><option value="0">Deux sens</option><option value="1">Hausses</option><option value="-1">Baisses</option></select>
+<label><input id="big" type="checkbox" checked> Plus de 16 000</label></div>
+<div class="bar"><select id="leg" aria-label="Mouvement"></select>
+<button id="reset">Masquer la suite</button><button id="next" class="main">Avancer d’une H4</button><button id="reveal">Révéler le passage</button></div>
+<canvas id="chart" role="img" aria-label="Cours H4 clôturés à la date affichée"></canvas>
+<div id="status" class="label" aria-live="polite"></div><div id="events"></div><p class="muted" id="detail"></p>
+<small>Le consensus de la première graine est affiché pour les années évaluées. Première alerte du sens de la jambe depuis son début. Une position déjà ouverte peut bloquer une entrée. La liquidité exacte et le spread sont inconnus.</small></section>
+<section id="risk"><h2>Potentiel et délai</h2><p>Le premier tableau part de grandes jambes identifiées après coup. Le second repart de toutes les clôtures M1 admissibles. Les effectifs par horizon ne s’additionnent pas.</p>
+<div id="delay"></div><div id="inc"></div><p class="muted">Le risque est estimé par Aalen–Johansen sur une cohorte espacée de 28 jours. Les censures peuvent être informatives. Une cellule vide indique une mesure indisponible.</p></section>
+<section id="stats"><h2>Prévisions par sens</h2><p id="caveat"></p>
+<div class="bar"><label>Pli et graine <select id="fold"></select></label><input id="search" placeholder="Filtrer les méthodes" aria-label="Filtrer les méthodes et les politiques"></div>
+<div id="pred"></div><p class="muted">AP est la précision moyenne, sur les seules issues connues. Le rappel déduplique les épisodes gagnants. Les fausses alertes sont comptées par minute.</p></section>
+<section id="net"><h2>Résultat à la liquidation</h2><p>Les jours inactifs comptent. Les lignes fixed_ imposent les entrées de référence. Les lignes portfolio_ simulent des décisions séquentielles. L’écart quotidien compare l’exécution à des calendriers de même sens et durée. Intervalle ponctuel par blocs de 28 jours.</p>
+<div id="eco"></div><p>Développement déjà exploré. Aucun bénéfice confirmé sur une période inédite. Les gains sont exprimés en unités de prix, sans conversion monétaire.</p></section>
+<nav><a href="episodes.csv">Épisodes groupés</a><a href="disjoint.csv">Fenêtres disjointes</a><a href="../../../docs/v2_16000/COUVERTURE.md">Matrice de couverture</a></nav><nav id="files"></nav></main>
+<script>
+const D=@DATA@;
+const $=id=>document.getElementById(id), fmt=(a,k=2)=>a==null?'—':Number(a).toLocaleString('fr-FR',{maximumFractionDigits:k}), pct=a=>a==null?'—':fmt(100*a,1)+' %', when=a=>a>0?new Date(a*1000).toISOString().slice(0,16).replace('T',' '):'—';
+function opts(el,pairs){el.replaceChildren(...pairs.map(([v,s])=>new Option(s,v)))}
+function table(id,headers,rows){let tbl=document.createElement('table'),head=tbl.createTHead().insertRow(),body=tbl.createTBody();headers.forEach(s=>{let h=document.createElement('th');h.textContent=s;head.append(h)});for(let row of rows){let tr=body.insertRow();for(let v of row){let td=tr.insertCell();td.textContent=v;if(String(v).startsWith('-'))td.className='loss'}}$(id).className='scroll';$(id).replaceChildren(tbl)}
+let hits=D.risk.filter(r=>r.year=='all'&&r.horizon==20160),confirmed=D.delays.find(r=>r.source=='confirmed');
+for(let [label,value] of [['Grandes jambes H/L',D.counts.large],['Après confirmation',confirmed.enough],['Épisodes haussiers',hits.find(r=>r.side=='up').episodes],['Épisodes baissiers',hits.find(r=>r.side=='down').episodes]]){$('cards').insertAdjacentHTML('beforeend','<div class="tile"><span>'+label+'</span><b>'+fmt(value)+'</b></div>')}
+let methods=[...new Set(D.economics.map(r=>r.name))],pos=methods.filter(m=>D.economics.filter(r=>r.name===m).every(r=>r.net>0)),beat=pos.filter(m=>D.tests.some(r=>r.name===m&&r.holm!=null&&r.holm<=.05));
+$('balanced').textContent=D.counts.directions+' épisodes directionnels, '+D.counts.pooled+' groupes sans chevauchement en réunissant les sens. '+pos.length+' scénarios sur '+methods.length+' sont positifs pour chaque année et graine, dont '+beat.length+' avec un écart significatif au moins une fois face au calendrier apparié après Holm à 28 jours. Le consensus est positif dans '+D.economics.filter(r=>r.name==='consensus'&&r.net>0).length+' essai(s) sur '+D.config.folds.length*D.config.seeds.length+'.';
+opts($('level'),[...new Set(D.legs.map(r=>r.level))].map(v=>[v,'Recul '+v]));$('level').value='8000';
+opts($('year'),[[0,'Toutes les années'],...[...new Set(D.legs.map(r=>r.year))].sort().map(v=>[v,v])]);
+let list=[],L,cut,end,start,tr,all=false;
+function filter(){list=D.legs.filter(r=>r.mode==$('mode').value&&r.level==$('level').value&&(!$('big').checked||r.large)&&(!$('year').selectedIndex||r.year==$('year').value)&&(!$('side').selectedIndex||r.side==$('side').value));opts($('leg'),list.map((r,i)=>[i,'N° '+r.movement_id+' · '+when(r.start_time).slice(0,10)]));let j=list.findIndex(r=>r.alert>0&&D.trades.some(t=>t.side==r.side&&t.first_target>0&&t.decision_time>=r.start_time&&t.decision_time<=r.end_time));if(j<0)j=list.findIndex(r=>r.alert>0);$('leg').selectedIndex=Math.max(0,j);select()}
+function select(){L=list[$('leg').selectedIndex];if(L){start=D.edges.findIndex(t=>t>L.start_time);if(start<0)start=D.edges.length-1;tr=D.trades.find(t=>t.side==L.side&&t.decision_time>=L.start_time&&t.decision_time<=L.end_time);end=D.edges.findIndex(t=>t>=Math.max(L.end_time+14400,L.end_confirm_time,tr?.exit_time||0));if(end<0)end=D.edges.length-1;cut=Math.max(0,start-1)}all=false;draw()}
+function draw(){
+let c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,u=window.devicePixelRatio||1;c.width=w*u;c.height=h*u;ctx.scale(u,u);
+$('events').replaceChildren();$('detail').textContent='';$('status').textContent='Aucun passage pour ces filtres';$('next').disabled=!L||cut>=end;if(!L)return;
+const time=D.edges[cut],a=Math.max(0,all?start-20:cut-70),n=cut-a+1,step=(w-82)/n,view=D.series.slice(a,cut+1).filter(r=>r[0]!=null);
+if(!view.length)return;
+let lo=Math.min(...view.map(r=>r[2])),hi=Math.max(...view.map(r=>r[1])),y=v=>24+(hi-v)*(h-60)/(hi-lo||1),x=i=>8+(i-a+.5)*step;
+ctx.font='12px system-ui';ctx.fillStyle='#536979';for(let j=0;j<=4;j++){let p=lo+(hi-lo)*j/4;ctx.fillText(fmt(p,0),w-68,y(p)+4);ctx.fillStyle='#dce6e5';ctx.fillRect(8,y(p),w-82,1);ctx.fillStyle='#536979'}
+for(let i=a;i<=cut;i++){let [o,b,l,f]=D.series[i];if(o==null)continue;ctx.fillStyle=f>=o?'#077976':'#b24929';ctx.fillRect(x(i),y(b),1,Math.max(1,y(l)-y(b)));ctx.fillRect(x(i)-step*.32,Math.min(y(o),y(f)),Math.max(1,step*.64),Math.max(1,Math.abs(y(o)-y(f))))}
+ctx.fillStyle='#496277';ctx.fillText(when(D.edges[a]).slice(0,10),8,h-9);ctx.fillText(when(time),w-158,h-9);
+let s=D.scans.findLast(v=>v.decision_time<=time&&v.decision_time>time-14400);
+$('status').textContent=when(time)+' UTC · '+(!s?'Sans prévision sur ce passage':(s.signal==1?'Alerte de hausse':s.signal==-1?'Alerte de baisse':s.up>s.threshold_up&&s.down>s.threshold_down?'Abstention sur égalité':'Abstention sous les seuils')+' · Hausse '+pct(s.up)+' / seuil '+pct(s.threshold_up)+' · Baisse '+pct(s.down)+' / seuil '+pct(s.threshold_down));
+let events=[['Confirmation',L.confirm_time,''],['Première alerte',L.alert,''],['Franchissement depuis le pivot',L.cross_time,'']];
+if(all)events.push(['Pivot initial',L.start_time,fmt(L.start_price)],['Extrême final',L.end_time,fmt(L.end_price)]);
+if(tr)events.push(['Décision d’entrée',tr.decision_time,''],['Entrée',tr.fill_time,fmt(tr.entry_price)],['Franchissement en position',tr.first_target,''],['Sortie',tr.exit_time,fmt(tr.exit_price)+' · '+tr.reason+' · net '+fmt(tr.net)]);
+let idx=0;for(let [name,t,v] of events.filter(e=>e[1]>0&&e[1]<=time).sort((a,b)=>a[1]-b[1])){let d=document.createElement('div');d.textContent=(++idx)+' · '+name+' '+when(t)+' '+v;$('events').append(d);let i=D.edges.findIndex(b=>b>=t);if(i>=a&&i<=cut){ctx.fillStyle='#19354a';ctx.fillText(String(idx),x(i)-3,13+13*(idx%2))}}
+if(all)$('detail').textContent=(L.side>0?'Hausse':'Baisse')+' de '+fmt(L.amplitude)+' · '+fmt(L.percent)+' % · '+fmt(L.in_atr)+' ATR H4 · Parent '+(L.parent_id>=0?L.parent_id:'absent')+(L.gap_end?' · Interruption':'')+(tr?' · Potentiel en position '+fmt(tr.remaining):' · Aucune entrée de ce sens sur la jambe');
+}
+for(let id of ['mode','level','year','side','big'])$(id).onchange=filter;
+$('leg').onchange=select;$('reset').onclick=select;$('next').onclick=()=>{if(L&&cut<end)cut++;draw()};$('reveal').onclick=()=>{if(L){cut=end;all=true;draw()}};window.onresize=draw;filter();
+table('delay',['Origine','Retard','Cas','Encore > 16 000','Manqués','Indisponibles','Restant médian'],D.delays.filter(r=>['confirmed','H4','pivot_open'].includes(r.source)).map(r=>[r.source,r.delay,r.denominator,r.enough,r.missed,r.unobservable,fmt(r.median_remaining)]));
+table('inc',['Sens','Minutes','Entrées','Cibles','Pertes ≥ 8 000','Expirés','Censurés','Épisodes','Incidence','À risque'],D.risk.filter(r=>r.year=='all').map(r=>[r.side,fmt(r.horizon),fmt(r.entries),fmt(r.target),fmt(r.adverse),fmt(r.expired),fmt(r.censored),r.episodes,pct(r.aj_low),r.at_risk]));
+$('caveat').textContent=D.caveat;opts($('fold'),D.config.folds.flatMap(y=>D.config.seeds.map(s=>[y+'-'+s,y+' · '+s])));
+function refresh(){let match=r=>r.year+'-'+r.seed==$('fold').value&&(r.name||r.method).includes($('search').value.toLowerCase());table('pred',['Méthode','Sens','Base','Alertes','Précision','Détectés','Rappel','FP/sem.','AP','Brier','ECE'],D.stats.filter(match).map(r=>[r.method,r.side,pct(r.base),fmt(r.alerts),pct(r.precision),r.detected+'/'+r.episodes,pct(r.episode_recall),fmt(r.fp_week),fmt(r.pr_auc_ap,4),fmt(r.brier,4),fmt(r.ece,4)]));
+let tests=D.tests.filter(match);table('eco',['Politique','Opér.','Brut','Net','Net/j','Exposition','Recul max.','Touché','Net > 16 000','Écart/j','IC 95 %','p Holm'],D.economics.filter(match).map(r=>{let t=tests.find(b=>b.name==r.name);return [r.name,r.trades,fmt(r.gross),fmt(r.net),fmt(r.net_per_day),pct(r.exposure),fmt(r.max_drawdown),pct(r.hit_rate),pct(r.net_rate),fmt(t?.mean),fmt(t?.lo)+' à '+fmt(t?.hi),fmt(t?.holm,4)]}))}
+$('search').oninput=refresh;$('fold').onchange=refresh;refresh();
+for(let file of ['catalogue/counts','catalogue/delays','evaluation/incidence','evaluation/sensitivity','evaluation/classification','evaluation/calibration','evaluation/drift','evaluation/paired','portfolio/results','portfolio/costs']){let link=document.createElement('a');link.href='../../../artifacts/v2_16000/'+D.profile+'/'+file+'.csv';link.textContent=file.split('/')[1]+'.csv';$('files').append(link)}
+</script></body></html>

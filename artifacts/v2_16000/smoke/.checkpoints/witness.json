@@ -1,0 +1,32 @@
+{
+  "key": {
+    "inputs": {
+      "docs/v2_16000/protocole.json": "17d4581b069aef9f5679c51b06ba1ab6fb283ab286459e656d25fdc5c116b930",
+      "requirements.lock": "c6a5cb5aac209615db306b944e0cadcf21d03f0c0e4439ec69726c2b09e6e13a",
+      "src/vol25/v2/reference.py": "dc9526a95e88e5bfcd9bde86327db6940044682becb0304209c34d8e7b70cdc0",
+      "artifacts/v2_16000/smoke/neural/inputs/": "dir",
+      "artifacts/v2_16000/smoke/neural/inputs/2022/pack.npz": "ebdf36209e3e7cd5a2229522f9be2fb12bb8396d137f84fd40cc1eb29aebc985",
+      "artifacts/v2_16000/smoke/neural/inputs/2022/summary.json": "788b4b6a46cee782806e4bd94b5a5b91ea8ec1eb2bfb61c6308f6752e1cdb5e3",
+      "artifacts/v2_16000/smoke/neural/inputs/2022/x.npy": "171e2d414219af79d10db7236a7b55ed68218c46c1d00906e8dc3b2cab984fc0",
+      "artifacts/v2_16000/smoke/bars.parquet": "371c935921fa1e0308f98e60dd56dbb202b0801c99fc30d92181a8481bc373b8",
+      "src/vol25/preparation.py": "dc55723553fc63dd8afcd6f167f12f25bf64a335bf1477870effce9efa799aa2"
+    },
+    "params": {
+      "profile": "smoke"
+    },
+    "version": 1
+  },
+  "outputs": {
+    "artifacts/v2_16000/smoke/witness/": "dir",
+    "artifacts/v2_16000/smoke/witness/2022/42/native_32.npy": "d0f63cfc1e500c891e0de6fdfdd7f0ded7223008e1db33c375ff3c8f2be4a558",
+    "artifacts/v2_16000/smoke/witness/2022/42/v1_32.npy": "9d0e4026df760fb42e0333f8d8b3856504033a24668213c458b85d55c378ae66",
+    "artifacts/v2_16000/smoke/witness/2022/42/weights/details.json": "b976f5e52b78e3c91270e7ab997ff9040607d1e2eaef388a6aed653ff61756c7",
+    "artifacts/v2_16000/smoke/witness/2022/42/weights/native_32-0.joblib": "dccf6b84942f10d75c6db5edcd18003ed3fcff2927f53cc64ac49ca609a768dd",
+    "artifacts/v2_16000/smoke/witness/2022/42/weights/native_32-1.joblib": "560a995d7c1ed3e66beca33c5e0518925c2e120cf21d127b7c54907184bcd0af",
+    "artifacts/v2_16000/smoke/witness/2022/42/weights/v1_32-0.joblib": "79ea7ed4737c5f98886bbaa3f604185dad7e7d10bf3abacb2a3fa37a0075d050",
+    "artifacts/v2_16000/smoke/witness/2022/42/weights/v1_32-1.joblib": "134843c3fcf707292da5226e60b0e9f0fbb711ddd4f31dd3c9aec6eb49c74d03"
+  },
+  "completed": "2026-12-15T21:37:28.749+00:00",
+  "seconds": 1.7696238420903683,
+  "session": "7ddcd87b944241e4b4f3b76bf05a09ca"
+}

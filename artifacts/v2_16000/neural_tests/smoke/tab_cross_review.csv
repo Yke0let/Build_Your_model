@@ -1,0 +1,5 @@
+year,seed,method,side,bank,queries,recall,horizons,unsupported_14d,max_delta
+2022,42,knn,down,137,256,1.0,7,44,2.9140048596332235e-08
+2022,42,kit_pair,down,137,256,1.0,7,43,2.9415279323430354e-08
+2022,42,knn,up,143,256,1.0,7,21,2.967330814396263e-08
+2022,42,kit_pair,up,143,256,1.0,7,26,2.9140048596332235e-08

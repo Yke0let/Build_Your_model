@@ -1,0 +1,42 @@
+{
+  "key": {
+    "inputs": {
+      "docs/v2_16000/protocole.json": "17d4581b069aef9f5679c51b06ba1ab6fb283ab286459e656d25fdc5c116b930",
+      "requirements.lock": "c6a5cb5aac209615db306b944e0cadcf21d03f0c0e4439ec69726c2b09e6e13a",
+      "src/vol25/v2/units.py": "daeac3bc0a846b3612c81191bb283b7f1a7377f2b2cd140b7640549d7901c7f8",
+      "Data/": "dir",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_D1_202005_202512.parquet": "7d06ab8a98e1759172f2da70e15db5d1ca21d85a74029c96af2f81e64b69ebea",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_H12_202005_202512.parquet": "209e0e5c3b5595e169fb19005cadb0bb5789abdefea296ef1b6f9434e77f3970",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_H1_202005_202512.parquet": "b6a8ab26489ad37f643b3b6438d238bfc55f6cffa6b641c989f6e5341d89396a",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_H2_202005_202512.parquet": "8727d719ccc5c46195fca4cc41762faf47e59deb11a0d8b3ff125df5b43eacbf",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_H3_202005_202512.parquet": "6d31268b013474586c76852a72d3a05a0821609bd78834e0a3eb98f55dca10b3",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_H4_202005_202512.parquet": "793817310fe8fea01bbb9f4593fae3a8bdc66190e318f2ce97f162e8ed225562",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_H6_202005_202512.parquet": "968754bd545dcee62b80e289a1e5f19eae816aed775f9a1e263d1507d95c007d",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_H8_202005_202512.parquet": "4ab02b8ec8f0311eaf5e2ae41548df278e93f13110d256575f31b05b5b664373",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M10_202005_202512.parquet": "9c9e8df5343bf70fa9fcbbace8a9c310324a86b358228f44da5d1f2570c82b96",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M12_202005_202512.parquet": "71c123021e9d09fa0d178cc18c40cddd31713c2b3fc2bc6c93383d7ff408d2ba",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M15_202005_202512.parquet": "e612ee42e52ff222601bc5ab16a733700353e64e5ea4b862450488abd3a80386",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M1_202005_202512.parquet": "19c2f6c975bfaee37ee3d7141fd8421737acafc2ce45a81f0b0da34cde795533",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M20_202005_202512.parquet": "bf1e252ad7522160653a2b28241f7e9840bd8b6d04f93d577e86c67eec3fd315",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M2_202005_202512.parquet": "089df97a12d44f9c7a026ac1b2071ff114a86127e843a5f6e9766cdf0b1ec713",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M30_202005_202512.parquet": "d9d0c7a78c38cd6bcabe55be7e03b0097f5fdb0fbce6854faaaebb5657deb17b",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M3_202005_202512.parquet": "55296c92b9d6865ebc7703b8d53e1d95e1437f2339c3c4002d0175382074213d",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M4_202005_202512.parquet": "d5f7df63b0f41ab00e0438878db79fc7cbb3fdb3627181cee309ce04a6d80518",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M5_202005_202512.parquet": "92c2d1e28d1524e547f5a51404f8022a6f9f0da19c1b2e7ba1f1810e74d8e8b6",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_M6_202005_202512.parquet": "0ec37e077511a01b1b80381e35421c859db8353fa3a7c4ca28cbf3dddb91bbe6",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_MN_202005_202512.parquet": "005a5f3c3546085c143d94c6c77f698cfdd9f3c57f9d3d7db2674ae755d43c2a",
+      "Data/deriv_mt5_parquet/Volatility_25_1s_Index_W1_202005_202512.parquet": "ad7bade32ce85ed749819cca13cd9c2eede02b0f833bb4238f0aad3c5f3f4450",
+      "src/vol25/data.py": "dc83709f276c25fdfd20ffdd522b717bb23737085006f36b856f49c3012e3757"
+    },
+    "params": {
+      "profile": "smoke"
+    },
+    "version": 1
+  },
+  "outputs": {
+    "artifacts/v2_16000/smoke/bars.parquet": "371c935921fa1e0308f98e60dd56dbb202b0801c99fc30d92181a8481bc373b8"
+  },
+  "completed": "2026-12-15T21:33:42.973+00:00",
+  "seconds": 0.7220917772501707,
+  "session": "4dcbb76501c74b43bc66d0c268dcc733"
+}

@@ -1,0 +1,27 @@
+{
+  "key": {
+    "inputs": {
+      "src/vol25/v2/directions.py": "98832fd90f92d7d8176bdf7bda844e36d6b570a3312de19372c9276bd996219a",
+      "src/vol25/v2/portfolio_engine.py": "50e2498bc0aa6220786b8ab1dbc03e14b9d9b858ff7d1459c807be2ac448512d",
+      "src/vol25/v2/units.py": "daeac3bc0a846b3612c81191bb283b7f1a7377f2b2cd140b7640549d7901c7f8",
+      "docs/v2_16000/protocole.json": "17d4581b069aef9f5679c51b06ba1ab6fb283ab286459e656d25fdc5c116b930",
+      "artifacts/v2_16000/smoke/bars.parquet": "371c935921fa1e0308f98e60dd56dbb202b0801c99fc30d92181a8481bc373b8",
+      "artifacts/v2_16000/smoke/splits/": "dir",
+      "artifacts/v2_16000/smoke/splits/2022.json": "eb364dc82d7b0418d739bd2f3c434c0d97ff420ba76b517e3e5513e634f8a6cb",
+      "artifacts/v2_16000/smoke/splits/2022.npz": "4c4a4b527a060c3732bb3e2c9d3fe53762256f2100e705c372eac380ddee1094",
+      "artifacts/v2_16000/smoke/portfolio/results.csv": "87bad89ae82e4a38604a1fcf48399304215f7e933b66743d4e7e5247a7189721",
+      "artifacts/v2_16000/smoke/scores/2022/42/signals.parquet": "da507a5bb0b64f74dd3a30b8460a8499cbbf9e27ba2c818f5b197e7d08fa921d",
+      "artifacts/v2_16000/smoke/portfolio/2022/42/trades.parquet": "a890c3772512816f76219430914e43a545a23f2aabb7a444d1c34cee889a532d",
+      "artifacts/v2_16000/smoke/portfolio/2022/42/results.parquet": "ba20361ab287ead3cbf68b88a44a1a1a4c706b11a260ea21ce8230916cbaaea2"
+    },
+    "params": null,
+    "version": 1
+  },
+  "outputs": {
+    "artifacts/v2_16000/directions/smoke/summary.csv": "905a33763ddccc2fe394715f07cc00da37919898171a5d71a12cdbe8e2700ce3",
+    "artifacts/v2_16000/directions/smoke/draws.parquet": "527c3323e4cc6a6998dd715d220521bf9241a0c0ad0b289caa5e2b9a15d1f7b7"
+  },
+  "completed": "2026-12-16T01:30:02.118+00:00",
+  "seconds": 5.057648925110698,
+  "session": "12c10dfbb53a411eb393c375ac2bc9e3"
+}

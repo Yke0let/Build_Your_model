@@ -1,0 +1,25 @@
+{
+  "key": {
+    "inputs": {
+      "docs/v2_16000/protocole.json": "17d4581b069aef9f5679c51b06ba1ab6fb283ab286459e656d25fdc5c116b930",
+      "requirements.lock": "c6a5cb5aac209615db306b944e0cadcf21d03f0c0e4439ec69726c2b09e6e13a",
+      "src/vol25/v2/pivots.py": "b849d4e71a1ab892db66d66ed5292a5f2dbb9ef28260c59566e2d50aae124ff5",
+      "artifacts/v2_16000/research/bars.parquet": "f473419fcc0b3cb8bf3c3cd33aeda4c1250afbe6fe971e5f28d1a7216558bc8f"
+    },
+    "params": {
+      "profile": "research"
+    },
+    "version": 1
+  },
+  "outputs": {
+    "artifacts/v2_16000/research/catalogue/": "dir",
+    "artifacts/v2_16000/research/catalogue/catalogue.parquet": "afdcc3833e7c36596b65511dffb17e1e332d47446b5a8345ab607d924b2ad00e",
+    "artifacts/v2_16000/research/catalogue/counts.csv": "868a8fad3c5821074cf59c38c0ba55a0a68b321c237b97dcbd791653a6e36eff",
+    "artifacts/v2_16000/research/catalogue/delay_cases.parquet": "de1cf4bf25bc57d961ea58e791637dd6431bef82095ce1419ae648fae1cd7eee",
+    "artifacts/v2_16000/research/catalogue/delays.csv": "9fa410375eba74930ba87f643e2918851625d462247c4d22f8c6b23c144f7ed9",
+    "artifacts/v2_16000/research/catalogue/summary.json": "646b28666f017e54150199e0b60f457b94e0969a80ee6df0d889a76046c27e37"
+  },
+  "completed": "2026-12-16T01:22:22.042+00:00",
+  "seconds": 4.167146923020482,
+  "session": "f4b2f34403064e7cbafbb912542076b2"
+}

@@ -1,0 +1,23 @@
+{
+  "key": {
+    "inputs": {
+      "docs/v2_16000/protocole.json": "17d4581b069aef9f5679c51b06ba1ab6fb283ab286459e656d25fdc5c116b930",
+      "requirements.lock": "c6a5cb5aac209615db306b944e0cadcf21d03f0c0e4439ec69726c2b09e6e13a",
+      "src/vol25/v2/barriers.py": "377b0581334f4ef633ba4515c5e5b2ead9699cb7babf255145607455bb2a0243",
+      "src/vol25/v2/passage.py": "5dc90f52f441ca8c829c429b138c047309ce5e45ee8b8a4acfcd410b8de5ef4d",
+      "artifacts/v2_16000/research/bars.parquet": "f473419fcc0b3cb8bf3c3cd33aeda4c1250afbe6fe971e5f28d1a7216558bc8f"
+    },
+    "params": {
+      "profile": "research"
+    },
+    "version": 1
+  },
+  "outputs": {
+    "artifacts/v2_16000/research/labels/": "dir",
+    "artifacts/v2_16000/research/labels/down.parquet": "51dd12a408ee0b66510d726d1c2d91f7b9813a4c864254830d2cbd76f4b20992",
+    "artifacts/v2_16000/research/labels/up.parquet": "1b900b1a7a04d3e7adf095badc9d502c0c4f88d8d1f1321285da1c35b87161be"
+  },
+  "completed": "2026-12-16T01:22:33.109+00:00",
+  "seconds": 10.982348214834929,
+  "session": "f4b2f34403064e7cbafbb912542076b2"
+}
