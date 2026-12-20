@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility 25 · Atlas des motifs</title>
+<style>
+:root{--ink:#122e3a;--muted:#506879;--accent:#006d61;--line:#d5dfdf;--dim:#e6f2ee}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:#f1f4f3;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1250px;margin:auto;padding:24px 30px}
+header,section,aside,footer{background:white;border-radius:15px;border:1px solid var(--line);padding:22px}
+header{background:#102e3c;color:#fff;border:0;padding:25px 27px}
+.over{letter-spacing:.14em;font-weight:700;font-size:11px;text-transform:uppercase;color:var(--accent)}
+header .over{color:#99e5d4}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,39px);letter-spacing:-.045em;line-height:1.3;margin:8px 0} h2{font-size:21px;letter-spacing:-.025em} header p{color:#ddecf0}
+.row,.between,.nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+.flag{padding:6px 10px;color:#713603;background:#ffe5ac;border-radius:6px;font-size:13px;font-weight:680}
+.nav{justify-content:space-between;margin:17px 0}
+button,select{background:white;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;border:1px solid #b4c7cd;padding:8px 12px;border-radius:8px}
+button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible{outline:3px solid #eca74c}button.on,.solid{background:var(--accent);color:white;border-color:var(--accent)}
+.content{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}.small,small{font-size:13px;color:var(--muted)}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.nums>div{background:#f1f5f6;border-radius:9px;padding:11px 14px}.nums b{display:block;font-size:23px}
+aside{padding:19px 16px}aside p{margin:4px 0 14px}.fam{display:block;width:100%;border-radius:9px;margin:5px 0;padding:9px 12px;text-align:left;border:1px solid transparent;font-size:14px}.fam.active{border-color:var(--accent);background:var(--dim)}.fam strong{font-weight:680}.track{position:relative;margin:7px 0 0;height:6px;background:#d8e2e6;border-radius:4px}.track i{display:block;height:100%;background:#248477;border-radius:4px}.track em{position:absolute;height:12px;top:-3px;width:2px;background:var(--ink)}
+section{min-width:0}.chart{background:#102e3c;border-radius:10px;margin:12px 0;padding:6px 8px 9px}svg{display:block;width:100%;height:auto}.chart p{padding:4px 8px;color:#b7cdd4;font-size:12px}.note{padding:12px 14px;background:var(--dim);border-left:4px solid var(--accent);margin-top:12px;border-radius:5px}
+#choice{max-width:100%}footer{margin-top:16px;padding:15px 22px}summary{cursor:pointer;font-weight:650}details p{margin:9px 0;font-size:14px}#st{overflow-wrap:anywhere}
+@media(max-width:840px){main{padding:12px}.content{display:flex;flex-direction:column;align-items:stretch}#families{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.fam{margin:0;padding:8px}.fam .between{display:block}.fam strong{display:block}aside,section{padding:14px}.nums{gap:5px}.nums b{font-size:19px}.nums>div{padding:7px}.small,small{font-size:12px} .chart{overflow:auto}svg{min-width:530px}h2{font-size:18px}}
+@media(max-width:490px){#families{grid-template-columns:repeat(2,1fr)}.fam .between{display:flex}.nums{grid-template-columns:1fr 1fr}.nums>div:last-child{grid-column:span 2}.fam{font-size:13px}header{padding:16px}.nav{gap:8px}.row{gap:6px}button{padding:7px 9px}}
+</style>
+<main>
+<header><div class="between"><span class="over">Volatility 25 (1s) &nbsp; / &nbsp; V4 &nbsp; · &nbsp; Pilote</span><span class="flag" id="tag"></span></div>
+<h1>Atlas des motifs avant une impulsion</h1>
+<p>Quand la même forme revient, le prix dépasse-t-il 16 000 unités dans les 14 jours suivants ?</p></header>
+<div class="nav"><div class="row"><button id="up">↗ Hausse</button><button id="down">↘ Baisse</button></div><div class="small" id="population"></div></div>
+<div class="content"><aside><h2>Familles de motifs</h2><p class="small">Part des fenêtres où le seuil est dépassé. Le trait vertical indique la moyenne du côté choisi.</p><div id="families"></div><p class="small" style="margin:12px 4px 0">Plusieurs fenêtres peuvent couvrir une même impulsion. Le classement suit le numéro de famille.</p></aside>
+<section><div class="between"><div><div class="over" id="phase"></div><h2 id="title"></h2></div><div id="scales" class="small">M5 · H1 · H4</div></div>
+<div class="nums" id="metrics"></div>
+<div class="between"><b>Exemples de la famille</b><select aria-label="Situation à examiner" id="choice"></select></div>
+<div class="chart"><svg role="img" aria-label="Cours avant la décision" id="bars" viewBox="0 0 820 328"></svg><p id="caption"></p></div>
+<div class="between"><span class="small" id="stamp"></span><button class="solid" id="reveal">Voir les 14 jours suivants</button></div>
+<div class="note" id="explain" aria-live="polite"></div><p id="second" class="small" style="margin-top:12px"></p></section></div>
+<footer><details><summary>Comment les familles sont-elles construites ?</summary>
+<p id="st"></p>
+<p>Le pilote regroupe les formes des 20 dernières bougies de chaque unité par K-means, sans regarder leur issue. Les centres proviennent de la découverte. Les fréquences de 2022 servent à estimer les probabilités, puis le pilote compte les résultats en 2023 et 2024 hors vidéos. Les fenêtres de calcul et de suivi restent dans une seule période.</p>
+<p>Le cours de référence est l’ouverture de la minute commençant une minute après la décision. La mesure secondaire demande si le seuil a été dépassé avant un mouvement adverse de 8 000 unités. La courbe après révélation montre les clôtures de 4 h, les contacts sont calculés sur les extrêmes M1. Les exemples illustrent plusieurs issues et ne constituent pas un test en aveugle.</p>
+<p>Les valeurs sont descriptives. Le pilote ne simule ni ordre ni gain. Un taux supérieur à la moyenne ne démontre pas un avantage prédictif. L’incertitude, les coûts et les effets du niveau de prix doivent être étudiés séparément.</p>
+</details></footer></main>
+<script>
+const data=/*V4_DATA*/null;
+const el=id=>document.getElementById(id), pct=x=>(100*x).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %', fmt=x=>Math.round(x).toLocaleString('fr-FR');
+let side=0,idx=0,selected=0,visible=false;
+const statusLabel={expiration:"Pas de contact",adverse:"Recul de 8 000 atteint en premier",cible:"Seuil favorable dépassé en premier",ambigu:"Ordre des contacts inconnu",censure:"Suivi incomplet"};
+function chart(e){
+const svg=el('bars');svg.innerHTML='';
+if(!e){el('caption').textContent='Aucune fenêtre affichable.';return}
+let before=e.before,after=visible?e.after:[],ref=e.entry,dir=side?-1:1;
+let values=before.flatMap(c=>[c[1],c[2]]);
+if(visible)values.push(...after.flatMap(c=>[c[1],c[2]]),ref+dir*1600000,ref-dir*800000,ref);
+let low=Math.min(...values),high=Math.max(...values),margin=Math.max(100,(high-low)*.09);
+low-=margin;high+=margin;let y=p=>278-(p-low)/(high-low)*244;
+const x0=18,x1=728,split=visible?226:x1,step=(split-x0)/before.length;
+let h='';function line(x,y,x2,y2,c,extra=''){h+='<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" '+extra+'/>'}
+function label(x,y,s,c='#c1d6dd',sz=13){h+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+sz+'">'+s+'</text>'}
+for(let i=0;i<5;i++){let v=low+(high-low)*i/4;line(x0,y(v),x1,y(v),'#33515f');label(x1+10,y(v)+4,fmt(v/100))}
+label(x0,21,'20 bougies H4 observées','#d2e7eb',14);
+before.forEach((c,i)=>{let [o,hi,lo,k]=c,x=x0+step*(i+.5),color=k>=o?'#4adaae':'#ff9986';line(x,y(hi),x,y(lo),color);h+='<rect x="'+(x-step*.31)+'" y="'+Math.min(y(o),y(k))+'" width="'+(step*.62)+'" height="'+Math.max(1,Math.abs(y(o)-y(k)))+'" fill="'+color+'"/>'});
+label(x0,308,'−80 h');label(split-57,308,'Décision','#fff');
+if(visible){
+label(split+15,21,'Trajectoire après la décision','#ffdcab',14);
+line(split,32,split,281,'#f0f7f9','stroke-dasharray="4 4"');
+const step2=(x1-split)/84;
+for(let [amt,col] of [[1600000,'#64e8be'],[-800000,'#ff9986']]){
+let z=y(ref+dir*amt);line(split,z,x1,z,col,'stroke-dasharray="4 5"');label(split+8,z-4,(dir*amt>0?'+':'−')+fmt(Math.abs(amt)/100),col)}
+let points=split+','+y(ref);
+after.forEach((c,i)=>{let x=split+(i+1)*step2;line(x,y(c[1]),x,y(c[2]),'#617e8a');points+=' '+x+','+y(c[3])});
+h+='<polyline fill="none" stroke="#ffe0ac" stroke-width="2" points="'+points+'"/>';
+if(e.contact){let xx=split+e.contact/20160*(x1-split),yy=y(ref+dir*1600000);h+='<circle r="5" fill="#61efcd" stroke="#103b43" cx="'+xx+'" cy="'+yy+'"/>'}
+label(split+(x1-split)/2-8,308,'7 j');label(x1-25,308,'14 j');
+}
+svg.innerHTML=h;svg.setAttribute('aria-label',visible?'Bougies observées et trajectoire ultérieure':'20 bougies terminées avant la décision');
+el('caption').textContent=visible?'Clôtures H4 en beige · extrêmes des blocs en gris · seuils depuis le prix de référence':'Seules les bougies clôturées au moment du choix sont tracées.';
+}
+function detail(){
+let a=data.resultats[side],f=a.familles[idx],e=f.examples[selected];
+el('stamp').textContent=e?e.t+' UTC':'Aucun exemple';
+el('reveal').disabled=!e;el('reveal').textContent=visible?'Masquer la suite':'Voir les 14 jours suivants';
+el('explain').textContent=!e?'Aucun cas complet à montrer.':visible?((e.status?'Seuil dépassé après '+(e.contact/60).toFixed(1).replace('.',',')+' h. ':'Seuil non dépassé. ')+statusLabel[e.barrier]+'.'):'La suite de cet exemple est masquée. Observe la forme des bougies puis compare les trajectoires dans la même famille.';
+chart(e)
+}
+function draw(){
+const a=data.resultats[side],f=a.familles[idx];
+el('population').textContent=fmt(a.n)+' fenêtres complètes · moyenne '+pct(a.frequence_test);
+for(let [i,id] of ['up','down'].entries()){el(id).classList.toggle('on',side==i);el(id).setAttribute('aria-pressed',side==i)}
+el('families').innerHTML='';
+a.familles.forEach((u,i)=>{let b=document.createElement('button');b.className='fam'+(i===idx?' active':'');
+b.setAttribute('aria-pressed',i===idx);
+b.innerHTML='<div class="between"><strong>Motif '+String(i+1).padStart(2,'0')+'</strong><span>'+(u.n?pct(u.hits/u.n):'—')+'</span></div><div class="track"><i style="width:'+(u.n?100*u.hits/u.n:0)+'%"></i><em style="left:'+100*a.frequence_test+'%"></em></div>';
+b.onclick=()=>{idx=i;visible=false;selected=0;draw()};el('families').append(b)});
+el('phase').textContent='Évaluation · '+a.sens;
+el('title').textContent='Motif '+String(idx+1).padStart(2,'0')+' · '+fmt(f.n)+' fenêtres';
+el('metrics').innerHTML=[['Seuil dépassé',f.hits+' / '+f.n],['Fréquence observée',f.n?pct(f.hits/f.n):'—'],['Estimation antérieure',pct(f.p)]].map(([label,val])=>'<div><small>'+label+'</small><b>'+val+'</b></div>').join('');
+el('choice').innerHTML='';
+f.examples.forEach((x,i)=>el('choice').add(new Option('Cas '+(i+1)+' · '+x.t.slice(0,10),i)));
+let s=f.secondary;el('second').textContent='Avec la barrière adverse de 8 000, '+s.cible+' fenêtres atteignent la cible en premier, '+s.adverse+' atteignent la barrière en premier, '+s.expiration+' arrivent à échéance et '+s.ambigu+' restent ambiguës.';
+detail()
+}
+function change(s){side=s;selected=0;visible=false;draw()}
+el('up').onclick=()=>change(0);el('down').onclick=()=>change(1);
+el('choice').onchange=e=>{selected=+e.target.value;visible=false;detail()};
+el('reveal').onclick=()=>{visible=!visible;detail()};
+el('tag').textContent=data.source==='simulation'?'Données synthétiques · démonstration':'Export local · analyse exploratoire';
+el('st').textContent=(data.source==='simulation'?'Série entièrement synthétique. Aucun résultat historique.':data.source)+' Nombre de fenêtres de suivi incomplètes écartées des comparaisons = '+data.incompletes+'.';
+draw()
+</script>
+</html>

@@ -1,0 +1,46 @@
+exigence|lot|auteur|relecteur|implémentation|test|résultat|limite
+1. Espace local et conservation|1|Sources et coordination|Atlas|inventory.py verify.py|checks/prior.json|3 534 empreintes V3 et 10 kit conformes|Les archives antérieures sont inventoriées par composants réutilisés
+1. Profil isolé|1|Coordination|Atlas|paths.py authorize et pilot.py|test_pipeline.py|research-v4-motifs après deux pilotes et empreintes|Profil V3 refusé
+2. Repères historiques|1|Coordination|Atlas|inventory.py|inventory.json reuse.csv|2 406 903 M1 et 140 378 observations V3, 942 tests évaluables|Anciennes évaluations réservées aux contrôles
+2. Horloge et verrou|1|Sources et coordination|Atlas|source.py prepare|test_pipeline.py test_scales.py|Dernière disponibilité 31 décembre 2024 à 23 h 59 UTC|Prix M1 sans cotations Bid et Ask
+2. Quarantaine|1|Coordination|Atlas|source.py quarantine|quarantine.json checks/temporal.json|7 groupes directs et 2 reliés, purge aux deux frontières|Exclusions fondées sur un catalogue rétrospectif
+2. Sensibilité élargie|1|Coordination|Atlas|source.py cuts|test_pipeline.py|1 989 844 M1 et 8 289 H4|Historique de test commun partiel
+2. Extrêmes interdits|1|Coordination|Atlas|controls.py mutation|synthetic/controls.json|Empreintes de grille, centres et groupes identiques|Essai artificiel
+3. Huit catalogues|2|Événements|Sources|events_catalogue.py|test_events_catalogue.py review_events.py|270 jambes principales et 255 élargies en HL8000|Ne pas additionner les huit définitions
+3. Confirmation et délais|2|Événements|Sources|events_catalogue.py events_access.py|review_events.py test_delivery.py|258 depuis pivot, 97 après confirmation, 69 à 12 h|Pivot rétrospectif
+3. Parents et reprises|2|Événements|Sources|events_catalogue.py scales_events.py|test_events_catalogue.py|catalogue.parquet et scales/events.parquet|Bornes des replis intraminute
+3. Grille exhaustive|1|Sources et coordination|Atlas|source.py build|test_pipeline.py|8 624 H4 principales et 2 059 éligibles en test|Trou passé réinitialise le contexte
+3. Anticipation M1|2|Événements|Sources|events_minute.py|review_events.py|8 120 084 décisions directionnelles sur deux périmètres|Secondaire descriptive, sans réseau entraîné sur M1
+3. Épisodes disjoints|2|Événements|Sources|events_minute.py events_access.py|review_events.py|63 périodes connues, 40 accessibles après confirmation|32 périodes sur seuls suivis complets
+3. Seuil strict et latence|2|Événements|Sources|events_labels.py|test_events_labels.py pilote.py|i+2 et 1 600 000 centièmes stricts dans les deux sens|Une minute plutôt que des ticks certifiés
+3. Premier passage et horizons|2|Événements|Sources|events_labels.py diagnosis.py|review_events.py|236 782 comparaisons conformes, 81 baisses et 254 hausses avant recul à 14 jours|Ambiguïtés séparées
+3. Censure et sélection|2|Événements|Sources|events_labels.py diagnosis.py|review_events.py|1 599 suivis incomplets, 248 baisses et 590 hausses déjà atteintes|Fréquence complète conditionnelle aux dates retenues
+3. Rejeu économique|5|Coordination|Événements|diagnosis.py trade|test_pipeline.py|simulation.csv, aucune entrée à 0,50 pour trois coûts|Rentabilité non estimable
+4. Unités et profondeurs|1|Sources|Atlas|scales.py|test_scales.py|126 combinaisons, 108 renseignées en test principal|Aucun préfixe mensuel de cinq barres
+4. Formes et volatilité relative|1|Sources et coordination|Atlas|scales.py simple.py portraits.py|test_scales.py test_pipeline.py|129 méthodes dont pilote, partiels et relative|Profondeurs masquées, pas de S1 inventée
+4. Références de contexte|5|Coordination|Événements|predict.py|test_stats_audit.py|Brier 0,284288 pour le contexte et 0,270091 pour la fréquence|Périodes déjà étudiées
+4. Matrix Profile|3|Classiques|Validation|classic_distances.py|test_classic.py test_stats_audit.py|6 longueurs et bibliothèque de découverte, contrôles exacts|Préfixes H4
+4. HDBSCAN|3|Classiques|Validation|classic.py density|test_stats_audit.py|25 206 affectations contrôlées, bruit publié|Affectation par rayon, stabilité faible à 200 H4
+4. DTW|3|Classiques|Validation|classic_distances.py|test_classic.py test_stats_audit.py|Bande 4, rappel 48 sur 48 en principal|Référence exhaustive sur échantillon
+4. Shapelets|3|Classiques|Validation|classic_shapes.py|test_classic.py test_stats_audit.py|1 512 candidats et 12 signatures, aucun rejet corrigé|Recherche bornée au passé
+4. Autoencodeur et TS2Vec|4|Réseaux|Classiques|deep_net.py|test_deep.py review_deep_independent.py|Deux graines par méthode, 12 centres|Stabilité faible
+4. Siamois, triplets et contraste|4|Réseaux|Classiques|deep_data.py deep_net.py|review_deep_independent.py|2 003 ancres et comparaison à sept voisins|255 chevauchements entre partenaires secondaires
+4. Fusion et ablations|4|Réseaux|Classiques|deep_families.py deep.py|test_deep.py|42 variantes retrait ou unité isolée|Encodeur gelé, masques explicites
+4. Rattachement rétrospectif|5|Coordination|Événements|portraits.py|Contrôle somme des phases|etapes_retrospectives.csv et horizons_familles.csv|Ne sert jamais à prédire
+5. Pilote de référence|1|Coordination|Atlas|pilot.py et kit|17 tests et 64 cas JavaScript|800 suivis principaux et 714 élargis par sens|Profondeur technique de 20 bougies
+5. Plis et calibration|5|Coordination|Événements|predict.py internal|test_pipeline.py test_stats_audit.py|1 337 dates internes, C commun 0,1 et 610 dates de calibration|Repli si effectif insuffisant
+5. Contraste Brier apparié|5|Validation|Événements|stats_methods.py stats_blocks.py|review_stats.py test_stats_audit.py|+0,000222 sur 88 jours et 460 dates|5,70 blocs équivalents
+5. Sensibilités et multiplicité|5|Validation|Événements|stats.py|test_stats.py review_stats.py|46 637 tests exploratoires, aucun rejet Holm|Les intervalles sont nominaux
+5. Témoins et alertes|5|Validation|Événements|stats_pairs.py|review_stats.py|3 256 770 lignes, 1 561 familles avec témoin en principal|Appariements descriptifs avec réutilisation
+5. Contrôles positifs et négatifs|5|Coordination|Événements|controls.py|test_pipeline.py test_scales.py|Gain injecté 0,073528, nul proche de zéro, fuite rejetée|Contrôles artificiels isolés
+5. Filtre V3 autonome|5|Coordination|Événements|structural.py diagnosis.py|test_pipeline.py test_delivery.py stats_v3.csv|56 jambes accessibles, 12 acceptées dont 7 tardivement|Fréquences figées avant 2023, sans gestion de panier
+5. Suite prospective|5|Coordination|Événements|PROTOCOLE.md|GEL.sha256|Hypothèse unique documentée|Non activée, aucune ouverture de réserve
+6. Couverture et familles|6|Atlas|Réseaux|atlas_data.py atlas_report.py web/study.js|atlas_browser.py review_atlas_data.py|Deux périmètres, 213 variantes, 1 786 familles hors codes négatifs|Familles redondantes possibles
+6. Suites opposées et refus|6|Atlas|Réseaux|web/study.js web/chart.js|atlas_browser.py|Cas reliés par identifiants, prix et seuils|Certains témoins et échecs absents
+6. Lecture à futur masqué|6|Atlas|Réseaux|web/blind.js atlas_data.py|review_atlas_data.py atlas_browser.py|1 344 paquets de préfixes indépendants des issues|96 cas par périmètre, six pas après le départ
+6. Preuves, carnet et exports|6|Atlas|Réseaux|web/notes.js web/actions.js|atlas_browser.py|Lecture locale, carnet et exports JSON et CSV|Persistance dépendante du navigateur
+6. Recette locale|6|Atlas|Réseaux|scripts/v4/atlas_browser.py|Navigateur local hors ligne|ATLAS.md, écrans bureau et mobile|Émulation mobile
+7. Ressources et accélération|6|Réseaux et coordination|Réseaux et Classiques|deep.py scales.py classic.py|review_deep_independent.py|4 L40S, multiprocessing spawn, lots CPU bornés|Allocation locale sans garantie de durée
+7. Parité numérique|4|Réseaux|Classiques|deep_net.py|review_deep_independent.py|0 changement FP32, 1 633 en BF16 en principal|Affectations publiées CPU64
+7. Arrêt et reprise|6|Coordination|Réseaux|pilot.py __main__.py run.sh|test_pipeline.py pilot/restart.json|Interruption effective et trois lots identiques|Survie SSH conditionnée à la durée de l’allocation
+8. Livraison et vérification|6|Coordination|Réseaux|verify.py report.py|checks/release.json|Bilan, audit, matrice et commandes|Étude rétrospective uniquement

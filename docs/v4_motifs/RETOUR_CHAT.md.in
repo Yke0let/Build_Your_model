@@ -1,0 +1,93 @@
+# Volatility 25 (1s) Index · bilan V4
+
+**Les motifs étudiés n’améliorent pas de façon démontrée la prévision à 14 jours.** L’ajout des huit familles de référence augmente très légèrement l’erreur de Brier, de 0,284288 à 0,284509. L’intervalle d’incertitude recouvre zéro. Aucune des recherches complémentaires ne résiste à la correction de Holm. Ces conclusions portent sur des années déjà explorées, avec peu de périodes indépendantes.
+
+[Ouvrir l’Atlas](index.html) · [Rejouer à futur masqué](aveugle.html) · [Lire l’audit](AUDIT.md) · [Consulter le protocole](../../docs/v4_motifs/PROTOCOLE.md)
+
+## 1. Que reste-t-il après les exclusions ?
+
+Le périmètre principal couvre 2 070 198 M1 et 8 624 clôtures H4, toutes partitions confondues. Les sept groupes touchant la plage vidéo entraînent l’exclusion de deux autres par recouvrement. Le bloc retiré s’étend du 17 décembre 2023 à 02 h 09 au 17 février 2024 à 19 h 21 UTC. Les composantes qui traversent les frontières de calibration et de test sont également retirées. Le périmètre élargi prolonge la dernière coupure jusqu’au 13 avril 2024 à 14 h 44 UTC.
+
+La segmentation par extrêmes et retournement de 8 000 donne **270 jambes** strictement supérieures à 16 000, dont 134 baisses et 136 hausses. Une entrée une minute après la clôture du pivot en laisse 258 accessibles (95,6 %). Le pivot est identifiable rétrospectivement. Une minute après confirmation observable, il en reste **97 (35,9 %)**, puis 90 à quatre heures et 69 à douze heures. En périmètre élargi, on passe de 255 jambes à 245 puis 95.
+
+L’union transitive des fenêtres M1 ayant atteint la cible large avant interruption regroupe 1 410 396 succès en **63 périodes disjointes**, deux sens réunis. Parmi elles, 61 contiennent une jambe accessible depuis le pivot et 40 après confirmation. Avec 14 jours entièrement observés, le même calcul donne 32 périodes, dont 30 puis 20 accessibles. La quarantaine élargie donne 59 périodes de succès connus, dont 39 après confirmation. Les périodes disjointes peuvent rester statistiquement dépendantes. Les huit segmentations décrivent le même chemin et ne s’additionnent pas.
+
+Voir [les définitions et les huit catalogues](../../docs/v4_motifs/EVENEMENTS.md), [les délais](../../artifacts/v4_motifs/main/events/delays.csv) et [les périodes](../../artifacts/v4_motifs/main/events/cluster_access.csv).
+
+## 2. Quelles formes reviennent et combien de fois échouent-elles ?
+
+Les 213 variantes donnent 1 786 identifiants de familles hors bruit et indisponibilité, avec des recouvrements entre méthodes. Parmi ces familles, 1 674 apparaissent en test, 1 588 ont au moins un suivi complet éligible et 1 561 au moins un témoin comparable. Les autres restent publiées. Ce recensement est borné aux représentations examinées.
+
+Un cas pédagogique est la **famille 2 du pilote** (groupe 3 dans la numérotation du kit), représentée le 13 novembre 2021 à 00 h UTC. Sur ses 479 préfixes de découverte, le mouvement médian sur 20 H4 est négatif mais la dernière bougie remonte, avec un corps médian de +0,295 amplitude moyenne et une clôture dans le haut de son étendue (position médiane 70,3 %). Le classement combine aussi M5 et H1. Les médianes décrivent le groupe, elles ne sont pas une règle de décision.
+
+En hausse, cette famille réussit 54 fois sur 78 et échoue **24 fois**. Les témoins réussissent 44 fois sur 78 appariements portant sur 61 dates distinctes. L’écart de +12,8 points de pourcentage paraît favorable, mais les succès ne couvrent que huit épisodes. Intervalle nominal de +1,2 à +20,6 points, p nominal 0,015625 et p corrigé 1. En baisse, cette famille compte 26 succès et 52 échecs. Les deux directions peuvent réussir dans une même fenêtre.
+
+### Deux passés de la famille 2, deux suites opposées
+
+Dans **Occurrences**, sélectionner le périmètre principal, le pilote K8 et la hausse. Rechercher la clôture `1673582400` et afficher son contre-exemple de même famille. Cet exemple pédagogique a été choisi après révélation des issues.
+
+| Clôture UTC | Référence à +1 min | Probabilité K8 ajustée | Hausse maximale à 14 jours | Résultat |
+|---|---:|---:|---:|---|
+| 13 janvier 2023, 04 h | 413 308,33 | 36,0 % | 41 524,19 | Dépassement avant invalidation |
+| 7 février 2023, 04 h | 469 005,55 | 24,9 % | 6 521,63 | Invalidation, aucun dépassement |
+
+Les deux décisions restent sous le seuil d’entrée. Le cas du 7 février (`1675742400`) montre un échec de même famille. Le témoin apparié hors famille du 13 janvier est une troisième fenêtre, le 27 juin 2023 à 04 h UTC (`1687838400`, famille 0). Elle dépasse également le seuil. Une forme récurrente et une suite favorable isolée ne suffisent donc pas à établir son apport.
+
+| Autres illustrations, famille 0 | Sens | Succès / cas complets | Échecs | Épisodes gagnants | Taux témoin apparié |
+|---|---|---:|---:|---:|---:|
+| Matrix Profile H4 × 5 | Hausse | 15 / 22 | 7 | 6 | 68,2 % |
+| DTW H4 × 10 | Baisse | 18 / 71 | 53 | 5 | 26,8 % |
+| HDBSCAN H4 × 20 | Baisse | 32 / 116 | 84 | 5 | 19,0 % |
+| TS2Vec graine 42 | Hausse | 31 / 39 | 8 | 5 | 74,4 % |
+| Fusion graine 42 | Hausse | 49 / 72 | 23 | 5 | 78,9 % sur 71 appariements |
+
+Ces exemples sont choisis après observation pour montrer des situations variées. Aucun gagnant n’est sélectionné. La stabilité entre graines est faible. Les séries artificielles ne figurent dans aucun effectif historique.
+
+[Table des familles](familles.csv) · [Portraits de découverte](portraits.csv) · [Occurrences et appariements](occurrences.parquet) · [Annotations rétrospectives](etapes_retrospectives.csv)
+
+## 3. Y a-t-il un gain au-delà du niveau de prix et de la volatilité ?
+
+Le pilote technique analyse 800 fenêtres d’évaluation complètes par sens. L’étude commune exige aussi sept jours de rendements sans trou. Sur 3 990 H4 d’évaluation principales, 2 059 passent les critères du passé et de calendrier. Seules **460** ont un suivi complet, sur 88 jours et 11 périodes M1 gagnantes représentées. On donne le même poids aux deux sens, puis à chaque jour. Un écart négatif favorise les motifs.
+
+| Comparaison K8 ajouté au contexte | Δ Brier quotidien | IC 95 % apparié à 56 jours |
+|---|---:|---:|
+| Deux sens, principal | +0,000222 | [−0,002156 à +0,002985] |
+| Baisse | −0,001683 | [−0,005672 à +0,001130] |
+| Hausse | +0,002127 | [−0,000474 à +0,006416] |
+| Deux sens, exclusion élargie, 418 H4 | +0,000803 | [−0,001364 à +0,003986] |
+
+Dix blocs renseignés sur treize, soit 5,70 blocs équivalents après pondération. Le test bilatéral par signes donne p = 0,8555. Les intervalles à 28 et 84 jours recouvrent aussi zéro. Le simple taux de calibration obtient 0,270091 et la fréquence lissée par famille 0,270172 sur la grille commune. Le modèle enrichi sous-estime fortement la fréquence haussière des suivis complets (27,4 % prédits en moyenne contre 66,1 % observés par H4). Sur **46 637 tests exploratoires** évaluables, aucun rejet à 5 % après Holm. L’incertitude laisse possibles des effets dans les deux sens.
+
+[Comparaisons gelées](validation.csv) · [Méthodes et appariement](../../docs/v4_motifs/VALIDATION.md) · [Calibration](stats_calibration.csv)
+
+## 4. Qu’écartait la V3 ?
+
+Le filtre autonome reconstruit reprend le signal et la cellule de risque de première entrée sans exiger de panier. Ses fréquences sont gelées avant 2023. Sur 145 grandes jambes de test, 56 offrent une occasion depuis une H4 éligible. Le filtre en accepte 5 à la première occasion puis 7 plus tard. Il n’en accepte aucune sur les 44 autres. Aucune de ces ouvertures n’est un renforcement.
+
+Sur les 920 couples H4 et sens entièrement suivis, 46 sont acceptés, tous à la baisse, avec 24 dépassements et 22 échecs. Ouvrir systématiquement sur tous les autres couples ajouterait **415 dépassements et 459 échecs**. Cela inclut 263 succès et 285 échecs en silence structurel, 80 et 106 à signal opposé, 72 et 68 sur refus de seuil. Ce décompte de fenêtres se chevauchant ne mesure pas la rentabilité d’un portefeuille. Le modèle principal ne déclenche aucune alerte à 0,50.
+
+[Refus détaillés](hors_signal_v3.csv) · [Occasions par jambe](retards_v3.csv) · [Résultats par filtre](stats_v3.csv)
+
+## 5. Que changent le délai et le recul adverse ?
+
+| Horizon | H4 complètes par sens | Hausses larges | Baisses larges | Hausses avant recul | Baisses avant recul |
+|---|---:|---:|---:|---:|---:|
+| 4 h | 2 030 | 0 | 0 | 0 | 0 |
+| 12 h | 1 972 | 4 | 4 | 4 | 4 |
+| 24 h | 1 885 | 39 | 33 | 39 | 33 |
+| 72 h | 1 583 | 337 | 176 | 325 | 174 |
+| 7 jours | 1 120 | 562 | 210 | 468 | 175 |
+| 14 jours | 460 | 304 | 135 | 254 | 81 |
+| 28 jours | 91 | 91 | 0 | 78 | 0 |
+
+À 14 jours, 50 hausses et 54 baisses dépassent la cible seulement après l’invalidation adverse. Le changement des dénominateurs est déterminant. Les 91 observations à 28 jours sont fortement liées. Parmi les 1 599 suivis écartés à 14 jours, 590 hausses et 248 baisses ont déjà dépassé le seuil. En attribuant les issues inconnues d’abord à l’échec puis au succès, les fréquences possibles sur toute la grille éligible vont de 43,4 à 92,4 % en hausse et de 18,6 à 84,2 % en baisse.
+
+[Suivi, bornes et dénominateurs](sensibilites.csv) · [Par famille](horizons_familles.csv)
+
+## 6. Quelle suite serait défendable ?
+
+Aucun motif ne justifie une optimisation de portefeuille. L’unique question prospective préenregistrée serait de savoir si, à paramètres inchangés, ajouter K8 au contexte réduit le Brier quotidien dans les deux sens, avec borne supérieure de l’intervalle commun sous zéro après 24 blocs distincts de 56 jours. Cette étude est inactive et nécessiterait une autorisation distincte sur des données inédites.
+
+Le rejeu isolé au seuil de 0,50 ne produit **aucune transaction**. Les coûts de 0, 100 et 300 unités ne permettent donc aucune estimation de gain. Le prix affiché est traité en centièmes, sans assimilation à un point contractuel. Aucun Bid/Ask certifié, aucun ordre réel. Les clôtures et disponibilités à compter du 1er janvier 2025 restent exclues.
+
+[Simulation](simulation.csv) · [Matrice des exigences](../../docs/v4_motifs/COUVERTURE.csv) · [Reproduction et reprise](../../docs/v4_motifs/REPRISE.md)

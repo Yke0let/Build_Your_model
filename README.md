@@ -22,7 +22,19 @@
 - [État persistant du projet](docs/v2_16000/ETAT.md)
 - [Guide de reproduction et commandes](docs/v2_16000/README.md)
 
-Les pages HTML s’ouvrent localement sans réseau. Les liens entre documents et les téléchargements supposent que l’arborescence du projet est conservée. `Data/` et `reports/` sont inclus dans le dépôt. Les pages détaillées des catalogues V1 et V2 sont incluses; les modèles entraînés, journaux et autres artefacts de calcul de `artifacts/` restent locaux et ne sont pas versionnés.
+### Prévisualiser les pages HTML
+
+Dans cette fenêtre SSH, l’aperçu direct `file://` est refusé par la règle de dossiers approuvés du navigateur. Démarrer donc la tâche VS Code **Prévisualiser les pages HTML du projet** via **Tâches : Exécuter la tâche**. VS Code transfère le port distant 8000; si nécessaire, le transférer manuellement depuis l’onglet **Ports**. Ouvrir ensuite les URL ci-dessous dans le navigateur intégré.
+
+Pages principales :
+
+- [Rapport V2 avec rejeu H4](http://127.0.0.1:8000/reports/v2_16000/research/index.html)
+- [Rapport annuel V1](http://127.0.0.1:8000/reports/annuel-v1/index.html)
+- [Catalogue V1](http://127.0.0.1:8000/artifacts/catalogue/index.html)
+- [Catalogue des motifs V2](http://127.0.0.1:8000/artifacts/v2_16000/research/families/index.html)
+- [Voisins V2](http://127.0.0.1:8000/artifacts/v2_16000/tab_tests/research/index.html)
+
+Le serveur est en lecture seule et ne se lie qu’à l’interface locale. Dans le navigateur, `http://127.0.0.1:8000/` affiche l’arborescence du projet; les liens relatifs entre les pages HTML fonctionnent. `Data/` et `reports/` sont inclus dans le dépôt. Les modèles entraînés, journaux et autres artefacts de calcul de `artifacts/` restent locaux et ne sont pas versionnés.
 
 ## Trois résultats à consulter
 

@@ -1,0 +1,21 @@
+{
+  "name": "vol25_v4_reference_01",
+  "time_unit": "utc_minutes_of_close",
+  "price_scale": 100,
+  "target_price_units": 16000,
+  "strict": true,
+  "secondary_adverse_units": 8000,
+  "horizon_minutes": 20160,
+  "delay_minutes": 1,
+  "grid_minutes": 240,
+  "branches_minutes": [5, 60, 240],
+  "length": 20,
+  "exclusive_end": "2025-01-01",
+  "exclusions_utc": [["2023-12-28", "2024-02-06"]],
+  "calibration_start": "2022-01-01",
+  "evaluation_start": "2023-01-01",
+  "seed": 42,
+  "n_clusters": 8,
+  "shrinkage_count": 30,
+  "examples_per_class": 2
+}

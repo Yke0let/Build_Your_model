@@ -1,0 +1,67 @@
+{
+  "profile": "research-v3",
+  "instrument": "Volatility 25 (1s) Index",
+  "simulation_only": true,
+  "exclusive_end_utc": "2025-01-01T00:00:00Z",
+  "threshold": {
+    "value": 16000,
+    "operator": ">",
+    "unit": "price_units"
+  },
+  "reference_target": {
+    "adverse_gte": 8000,
+    "horizon_days": 14
+  },
+  "sides": [
+    "buy",
+    "sell"
+  ],
+  "add_policy": {
+    "S": "strict",
+    "F": "flexible",
+    "N": "none"
+  },
+  "correction_policy": {
+    "I": "close_reassess",
+    "M": "hold",
+    "E": "close_wait"
+  },
+  "primary": [
+    "SI",
+    "SM",
+    "FI",
+    "FM"
+  ],
+  "controls": [
+    "NI",
+    "NM",
+    "NE",
+    "SE",
+    "FE"
+  ],
+  "seeds": [
+    42,
+    137
+  ],
+  "primary_metric": "mean_daily_net_change",
+  "primary_contrasts": {
+    "flexible_minus_strict": {
+      "FI": 0.5,
+      "FM": 0.5,
+      "SI": -0.5,
+      "SM": -0.5
+    },
+    "inversion_minus_hold": {
+      "SI": 0.5,
+      "FI": 0.5,
+      "SM": -0.5,
+      "FM": -0.5
+    },
+    "interaction": {
+      "FI": 1,
+      "SI": -1,
+      "FM": -1,
+      "SM": 1
+    }
+  }
+}

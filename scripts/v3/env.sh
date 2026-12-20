@@ -1,0 +1,8 @@
+export PATH="$PWD/.venv-clean/bin:$PATH"
+export PYTHONPATH="$PWD/src:$PWD/V25_LAB_16000:$PWD"
+export V3="$PWD/artifacts/v3_vol25" V3DOC="$PWD/docs/v3_vol25" V3WEB="$PWD/reports/v3_vol25"
+export TMPDIR="$V3/tmp" XDG_CACHE_HOME="$V3/cache" NUMBA_CACHE_DIR="$V3/cache/numba" MPLCONFIGDIR="$V3/cache/mpl" CUDA_CACHE_PATH="$V3/cache/cuda" RUFF_CACHE_DIR="$V3/cache/ruff"
+export TORCH_HOME="$V3/cache/torch" TORCHINDUCTOR_CACHE_DIR="$V3/cache/inductor" TRITON_CACHE_DIR="$V3/cache/triton"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 PLAYWRIGHT_BROWSERS_PATH="$PWD/.venv-qa/browsers" CUBLAS_WORKSPACE_CONFIG=:4096:8
+mkdir -p "$TMPDIR" "$NUMBA_CACHE_DIR" "$MPLCONFIGDIR" "$CUDA_CACHE_PATH" "$V3/logs" "$V3WEB/comparaisons" "$V3DOC"

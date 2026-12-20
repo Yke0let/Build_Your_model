@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>V25 · Examen des conditions</title>
+<style>body{font:16px/1.6 system-ui;margin:24px auto;width:min(92%,1000px);background:#f4f6f8;color:#153440}article{padding:20px;background:white;border:1px solid #c6dadb;border-radius:12px}button{background:#165a55;color:white;border:0;padding:11px;border-radius:7px;cursor:pointer;font:inherit}svg{width:100%}small{overflow-wrap:anywhere}b{color:#15695c}</style>
+<nav>V25 / PILOTE · UTC · H4 <button onclick="openCard(0)">Repère A</button> <button onclick="openCard(1)">Repère B</button></nav>
+<article id="panel"></article><script>
+let current,ref;const panel=document.querySelector('article');
+function add(name){const e=document.createElement('script');e.src='pilot/'+name+current+'.js';document.head.appendChild(e)}
+function openCard(n){current=n;panel.innerHTML='Lecture locale…';add('p')}
+function chart(a){
+ const high=Math.max(...a.map(x=>x[2])),low=Math.min(...a.map(x=>x[3]));
+ const y=x=>12+215*(high-x)/(high-low),step=817/a.length;
+ return '<svg viewBox="0 0 920 260">'+a.map(([t,o,h,l,c],i)=>{
+ const x=step*(i+.5),color=c>=o?'#008370':'#ac4338';
+ return `<g stroke="${color}"><title>${t} · ${[o,h,l,c].join(' / ')}</title><path d="M${x},${y(h)}V${y(l)}"/><rect x="${x-step*.33}" y="${y(Math.max(o,c))}" width="${step*.66}" height="${Math.abs(y(o)-y(c))||1}" fill="${c>=o?'white':color}"/></g>`
+ }).join('')+`<text x="820" y="20">${high}</text><text x="820" y="226">${low}</text><text x="0" y="254">${a[0][0]}</text><text x="670" y="254">${a.at(-1)[0]}</text></svg>`
+}
+function show(z){ref=z;panel.innerHTML=`<b>Examen avant ordre · futur masqué</b><h1>${z.title} UTC</h1>${chart(z.before)}<p>Clôture à ${z.price}. Variation horaire ${z.m60}, sur quatre heures ${z.m240}. Échelle ${z.scale}. Motif détecté · ${z.motif}.</p><p>${z.why}</p><h2>${z.refus?"Condition refusée":"Condition franchie, vérifier le portefeuille"}</h2><p>Alternative examinée · ${z.choice}. La seule observation du cours ne suffit pas. Le volet porte sur les conditions de marché avant examen du portefeuille.</p><button onclick="this.disabled=true;add('r')">Révéler la suite réelle</button><p><small>${z.source} ligne ${z.line} · SHA-256 ${z.hash} · artifacts/v2_16000/research/bars.parquet</small></p>`}
+function reveal(z){panel.insertAdjacentHTML('beforeend',`<section><h2>Après révélation</h2>${chart(z.after)}<p>Première ouverture possible · ${z.at} à ${z.open}. Variation brute orientée jusqu’à la clôture à +48 h · ${z.move.toFixed(2)}. Observation rétrospective hors coûts. Aucun ordre imposé.</p></section>`)}
+openCard(0)
+</script></html>

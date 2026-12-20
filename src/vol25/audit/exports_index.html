@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Archives de simulation · Atelier V25</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f4;color:#142e39;font:16px/1.55 system-ui,sans-serif}
+header{color:white;background:#102f3c}main,section{width:min(94%,1080px);margin:auto;padding:20px 0}
+h1,h2,p{margin:0 0 .7rem}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:20px}
+a{color:#00665d}header a,header b{color:#83edd0}nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+article{padding:18px;border-radius:12px;background:white;margin:0 0 16px;border:1px solid #d3e1e5}
+.box{overflow:auto;max-height:510px;margin:8px 0}table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;width:100%;white-space:nowrap}
+td,th{border-bottom:1px solid #d3e1e5;text-align:right;padding:7px 9px}th{position:sticky;top:0;background:#e9f2f3}
+td:first-child,th:first-child{text-align:left}td[colspan]{white-space:normal}
+button,input,select,.go{color:#163741;font:inherit;padding:7px 10px;border-radius:7px;border:1px solid #a8bfc9;background:white;max-width:100%}
+button,select,.go{cursor:pointer}.go{background:#00665d;color:white;text-decoration:none}
+button:disabled{opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b96c17}
+button:not(:disabled):hover,.go:hover{background:#e3f7f3;color:#075950}
+small{display:block;color:#546976;margin:6px 0}#page{width:85px}code{overflow-wrap:anywhere}
+@media(max-width:560px){article{padding:12px}body{font-size:15px}button,select,input{padding:6px}nav{gap:.4rem}}
+</style>
+</head>
+<body>
+<header><section>
+<b>V25 · Atelier hors ligne / V2.2</b>
+<h1>Suivre une position dans la maquette</h1>
+<nav><a href="../index.html">← Rapport complet</a><a href="../../../../ATELIER_VOL25.html">Ouvrir la maquette originale</a></nav>
+</section></header>
+<main>
+<article><h2>Premier parcours · consensus 2024</h2>
+<p>Les fichiers sont déjà dans le dossier <code>lots/</code>. Les liens en ouvrent le contenu. Pour importer, ouvrez la maquette. Dans le rejeu, choisissez « Ouvrir les traces JSON » et sélectionnez le fichier. Le numéro « Import » correspond à la position dans le lot. Les deux démonstrations préexistantes de la maquette restent fictives et séparées.</p>
+<nav><a class="go" target="_blank" href="lot-001.json">Lot 001 · 2024</a><a target="_blank" href="lot-002.json">Lot 002 · 2023</a><a target="_blank" href="correspondance.csv">Correspondance complète</a><a target="_blank" href="lots.csv">Empreintes SHA-256</a></nav>
+<p id="total"></p>
+<div class="box"><table><thead><tr><th>Année</th><th>Graine</th><th>Positions</th><th>Communes</th><th>Différentes</th><th>Gains</th><th>Pertes</th><th>Franchi</th><th>Rendu¹</th><th>Net &gt; 16 000</th><th>Abstentions</th><th>Absentes</th></tr></thead><tbody id="samples"></tbody></table></div>
+<small>¹ Franchissement strict, puis gain net inférieur à 16 000. Gain et perte désignent le signe du net. Une entrée commune a même instant et même sens dans les deux graines. Elle apparaît une fois dans chaque ligne. Les graines partagent les mêmes années.</small>
+<p>Les deux premiers lots contiennent toutes les positions du consensus, par graine puis ligne physique, et une abstention par graine à 01 h 00 UTC le 1ᵉʳ janvier, sans position ouverte. Les lots suivants reprennent les autres scénarios du livre de recherche. Cette sélection descriptive ne sert à aucun calcul de performance.</p>
+</article>
+<article><h2>Retrouver un identifiant ou une date UTC</h2>
+<nav>
+<label>Recherche <input type="search" id="find" placeholder="2024-42-0" autocomplete="off"></label>
+<label>Scénario <select id="scenario"></select></label>
+<button id="reset">Effacer</button></nav>
+<small id="result" role="status"></small>
+<nav>
+<button id="back">←</button>
+<label>Page <input id="page" type="number" min="1" value="1"></label><span id="max"></span>
+<button id="forward">→</button>
+<span id="download"></span>
+</nav>
+<div class="box" id="list"><table><thead><tr><th>Lot</th><th>Import</th><th>Identifiant</th><th>Scénario</th><th>Unité</th><th>Décision UTC</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>Sans filtre, une page correspond à un fichier. Une recherche regroupe les correspondances par pages de 100. Le numéro d’import reste celui de la maquette.</small>
+</article>
+<article><h2>Lire l’horloge</h2>
+<p>Les bougies sont datées à la clôture UTC. Les événements sont datés à la minute d’origine. Une ouverture au même instant qu’une clôture est visible avec la bougie qui commence, jamais avec celle qui finit. En M15, plusieurs événements peuvent donc partager un repère. Si la bougie manque, la première clôture disponible prend le relais. Aucune interpolation.</p>
+<p>Les durées jusqu’à quatre heures et la première position de chaque pli sont en M1. Les autres utilisent M15, avec retour en M1 lorsque la dernière clôture complète ferait franchir la borne du pli. L’unité et la longueur résument la séquence après coup. Pour une lecture avec futur masqué à la décision, utilisez le <a href="../index.html">rapport complet</a>.</p>
+<p>Le prix de référence est commun aux deux sens. L’écart de clôture est brut. Le grand livre déduit 100 unités par aller-retour. Le niveau adverse fixe de la maquette sert de repère même lorsqu’un stop suiveur s’applique. Le rapport complet détaille les politiques et les scénarios à entrée imposée.</p>
+<a href="../../../../docs/audit_attribution/EXPORTS.md">Méthode et vérifications</a>
+</article>
+</main>
+<script>
+'use strict';
+const [summary,lots,index]=@@INDEX@@;
+const by=id=>document.getElementById(id),fmt=n=>n.toLocaleString('fr-FR');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const cells=r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+by('samples').innerHTML=summary.couverture.map(x=>cells(Object.values(x))).join('');
+by('total').textContent=fmt(summary.lots)+' lots · '+fmt(summary.positions)+' positions simulées · '+summary.abstentions+' abstentions illustrées · '+summary.absentes+' position manquante.';
+by('scenario').add(new Option('Tous',''));
+for(const name of [...new Set(index.map(x=>x[3]))].sort())by('scenario').add(new Option(name,name));
+const first=[0];for(const lot of lots)first.push(first.at(-1)+lot.episodes);
+function render(p=1){
+ const term=by('find').value.trim().toLowerCase(),choice=by('scenario').value;
+ const filtered=Boolean(term||choice),res=filtered?index.filter(x=>(!choice||x[3]===choice)&&(!term||x[2].toLowerCase().includes(term)||x[5].toLowerCase().includes(term))):index;
+ const max=filtered?Math.max(1,Math.ceil(res.length/100)):lots.length;
+ p=Math.min(max,Math.max(1,Math.floor(p)||1));
+ const selected=filtered?res.slice((p-1)*100,p*100):res.slice(first[p-1],first[p]);
+ by('result').textContent=fmt(res.length)+' séquence(s) · '+selected.length+' affichée(s)';
+ by('back').disabled=p<=1;by('forward').disabled=p>=max;
+ by('max').textContent='sur '+max;by('page').value=p;by('page').max=max;
+ const link=(n,label)=>'<a target="_blank" href="'+lots[n-1].fichier+'">'+label+'</a>';
+ by('download').innerHTML=filtered?'':link(p,lots[p-1].fichier)+' · '+fmt(lots[p-1].octets)+' octets';
+ by('rows').innerHTML=selected.map(x=>cells([link(x[0],x[0]),...x.slice(1).map(esc)])).join('')||'<tr><td colspan="6">Aucun cas trouvé.</td></tr>';
+ by('list').scrollTop=0;
+}
+by('back').onclick=()=>render(+by('page').value-1);
+by('forward').onclick=()=>render(+by('page').value+1);
+by('page').onchange=()=>render(+by('page').value);
+by('scenario').onchange=by('find').oninput=()=>render();
+by('reset').onclick=()=>{by('find').value=by('scenario').value='';render()};
+render();
+</script>
+</body></html>
